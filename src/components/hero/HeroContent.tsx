@@ -1,7 +1,7 @@
 "use client";
-import { AboutLinks, AboutStory, SkillMarquee } from "./AboutStory";
+import { AboutLinks, AboutStory, SkillMarquee } from "../about/AboutStory";
 
-import DecryptedText from "./DecryptedText";
+import DecryptedText from "../ui/DecryptedText";
 
 import { useRef, useState, useCallback, type ReactNode } from "react";
 import { useGSAP } from "@gsap/react";
@@ -12,16 +12,16 @@ import {
   StudioPanel,
   Atmosphere,
   lightingStyle,
-} from "./Studio";
-import "./about-studio.css";
-import LiquidButton from "./LiquidButton";
+} from "../studio/Studio";
+import "../about/about-studio.css";
+import LiquidButton from "../ui/LiquidButton";
 import Tagline from "./Tagline";
-import AsciiPortrait from "./AsciiPortrait";
-import WorkSection from "./WorkSection";
-import JourneySection from "./JourneySection";
-import ContactSection from "./ContactSection";
+import AsciiPortrait from "../about/AsciiPortrait";
+import WorkSection from "../work/WorkSection";
+import JourneySection from "../journey/JourneySection";
+import ContactSection from "../contact/ContactSection";
 import Link from "next/link";
-import { usePortfolioScroll } from "./usePortfolioScroll";
+import { usePortfolioScroll } from "../../hooks/usePortfolioScroll";
 import { MagneticLink, MagneticWord, NavigationLink } from "./HeroInteractions";
 import { motion, useReducedMotion } from "motion/react";
 

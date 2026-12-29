@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, type RefObject } from "react";
-import { lightingStyle, useStudio } from "./Studio";
+import { lightingStyle, useStudio } from "../studio/Studio";
 import "./liquid-button.css";
 
 // Decorate existing controls without replacing their links, refs, or event handlers.

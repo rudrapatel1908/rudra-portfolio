@@ -9,7 +9,7 @@ import {
   useState,
   type ReactNode,
 } from "react";
-import { rigs, useStudio } from "./Studio";
+import { rigs, useStudio } from "../studio/Studio";
 import * as THREE from "three";
 
 type Lighting = ReturnType<typeof useStudio>["settings"];

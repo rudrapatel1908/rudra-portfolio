@@ -1,9 +1,9 @@
 "use client";
 
-import DecryptedText from "./DecryptedText";
+import DecryptedText from "../ui/DecryptedText";
 
 import { useEffect, useRef } from "react";
-import { useStudio, lightingStyle } from "./Studio";
+import { useStudio, lightingStyle } from "../studio/Studio";
 import s from "./Contact.module.css";
 
 const email = "patelrudra254@gmail.com";

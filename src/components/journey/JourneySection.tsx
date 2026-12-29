@@ -1,12 +1,12 @@
 "use client";
 
-import DecryptedText from "./DecryptedText";
+import DecryptedText from "../ui/DecryptedText";
 
 import Image from "next/image";
 import { useEffect, useRef } from "react";
 import { chapters } from "./chapters";
 import { mountJourney, settings } from "./journeyMotion";
-import { lightingStyle, useStudio } from "./Studio";
+import { lightingStyle, useStudio } from "../studio/Studio";
 import s from "./Journey.module.css";
 
 function Flight() {

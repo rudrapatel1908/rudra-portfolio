@@ -1,6 +1,6 @@
 "use client";
 
-import { useStudio } from "./Studio";
+import { useStudio } from "../studio/Studio";
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { mountPortrait } from "./portraitMotion";

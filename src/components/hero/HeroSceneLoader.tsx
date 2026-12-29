@@ -1,8 +1,8 @@
 "use client";
 
-import DecryptedText from "./DecryptedText";
+import DecryptedText from "../ui/DecryptedText";
 
-import { StudioProvider, useStudio } from "./Studio";
+import { StudioProvider, useStudio } from "../studio/Studio";
 import HeroContent from "./HeroContent";
 import dynamic from "next/dynamic";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";

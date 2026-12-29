@@ -1,11 +1,11 @@
 "use client";
 
-import DecryptedText from "./DecryptedText";
+import DecryptedText from "../ui/DecryptedText";
 
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { connectBook, projects, screenshots } from "./sketchbook";
-import { lightingStyle, useStudio } from "./Studio";
+import { lightingStyle, useStudio } from "../studio/Studio";
 import s from "./Book.module.css";
 
 export default function WorkSection() {
