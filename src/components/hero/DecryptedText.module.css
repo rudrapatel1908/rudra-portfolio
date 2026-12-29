@@ -1,0 +1,13 @@
+.word { display:inline-block; position:relative; max-width:100%; }
+.cell { position:relative; }
+.cell:has(> i[data-symbol]) { color:transparent !important; text-shadow:none; }
+.cell > i[data-symbol]::after {
+  content:attr(data-symbol); position:absolute; inset:0; pointer-events:none;
+  text-align:center; font-style:normal; font-family:ui-monospace,monospace; font-size:.91em;
+  color:var(--decode,var(--sea,var(--accent,#086c70))); user-select:none;
+  letter-spacing:0; line-height:inherit;
+}
+.cell > i[data-caret]::before {
+  content:""; position:absolute; left:0; top:5%; height:90%; width:1px;
+  background:var(--sea,var(--accent,#086c70)); pointer-events:none;
+}

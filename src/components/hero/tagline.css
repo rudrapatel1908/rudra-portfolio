@@ -1,0 +1,46 @@
+@font-face {
+  font-family: "RP Bebas Neue";
+  src: url("/rudra-studio/bebas-neue-latin-400-normal.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+.rp-phrase { white-space: nowrap; }
+.rp-slot {
+  display: inline-grid;
+  vertical-align: baseline;
+  font: normal 400 1.07em/1.08 "RP Bebas Neue", "Arial Narrow", sans-serif;
+  font-synthesis: none;
+  text-transform: uppercase;
+  letter-spacing: .012em;
+  padding-inline: .05em .12em;
+  align-items: baseline;
+}
+.rp-slot > span { grid-area: 1/1; justify-self: start; }
+.rp-measure { visibility: hidden; user-select: none; padding-right: .15em; }
+.rp-typed::after {
+  content: "";
+  display: inline-block;
+  height: .75em;
+  width: .043em;
+  margin-left: .065em;
+  vertical-align: -.02em;
+  background: currentColor;
+  animation: rpBlink 1s steps(1,end) infinite;
+}
+@keyframes rpBlink { 50% {opacity: 0} }
+.rp-slot[data-static="true"] .rp-measure:first-child {visibility:visible}
+.rp-slot[data-static="true"] .rp-typed {display:none}
+@media(prefers-reduced-motion:reduce){
+ .rp-slot .rp-measure:first-child{visibility:visible}
+ .rp-slot .rp-typed{display:none}
+}
+@media(max-width:440px){
+ .rp-hero .rp-actions{gap:10px}
+ #top .rp-hero .rp-actions [data-action] .rp-shell[data-liquid]{padding:12px 13px;font-size:14px}
+ .rp-hero .rp-label{font-size:clamp(8px,2.38vw,10px);letter-spacing:.04em}
+}
+@media(max-width:355px){
+ #top .rp-hero .rp-actions [data-action] .rp-shell[data-liquid]{padding-inline:9px;font-size:13px}
+ .rp-hero em:has(.rp-phrase){font-size:5.55vw}
+}

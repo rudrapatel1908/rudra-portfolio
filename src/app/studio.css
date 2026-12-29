@@ -1,0 +1,1062 @@
+@font-face {
+  font-family: RP-DM;
+  src: url(/rudra-studio/DMSans_400Regular.ttf) format("truetype");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: RP-DM;
+  src: url(/rudra-studio/DMSans_700Bold.ttf) format("truetype");
+  font-weight: 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: RP-Play;
+  src: url(/rudra-studio/PlayfairDisplay_400Regular_Italic.ttf)
+    format("truetype");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+[data-rp-boot],
+.rp-hero {
+  --background: #fff8f0;
+  --foreground: #392826;
+  --accent: #086c70;
+  --muted: #685246;
+  --accent-light: #aadacf;
+  font-family: RP-DM, Arial, sans-serif;
+}
+[data-rp-boot] {
+  background:
+    radial-gradient(ellipse 37% 48% at 50% 43%, #d7f1e995, transparent), #fff8f0;
+}
+[data-rp-boot] [role="progressbar"] > div {
+  background: linear-gradient(90deg, #086c70, #169287 82%, #b56c3e);
+}
+.rp-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  --accent: var(--sea);
+  --muted: var(--text);
+  --border: var(--line);
+  background: var(--base);
+  color: var(--ink);
+  transition:
+    background-color 0.76s,
+    color 0.68s;
+}
+.rp-hero::before,
+.rp-hero::after {
+  content: "";
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+.rp-hero::before {
+  background:
+    radial-gradient(
+      ellipse 41% 55% at var(--lx, 77%) var(--ly, 49%),
+      var(--rp-glow),
+      transparent
+    ),
+    radial-gradient(ellipse 34% 45% at 99% 88%, var(--rp-wash), transparent);
+  opacity: var(--intensity);
+  transition:
+    opacity 0.4s,
+    background 0.76s;
+}
+.rp-hero::after {
+  background: radial-gradient(
+      color-mix(in srgb, var(--sea) 32%, transparent) 0.9px,
+      transparent 1px
+    )
+    center/24px 24px;
+  mask-image: radial-gradient(ellipse 36% 50% at 76% 53%, black, transparent);
+}
+.rp-hero[data-ready="false"]::before {
+  background: radial-gradient(
+    ellipse 48% 58% at center,
+    #82d9c36b,
+    transparent
+  );
+}
+.rp-hero[data-ready="false"] [data-hero-copy] {
+  visibility: hidden;
+}
+.rp-hero[data-ready="false"] .rp-shadow {
+  opacity: 0;
+}
+.rp-hero .rp-shadow {
+  pointer-events: none;
+  position: absolute;
+  bottom: 5%;
+  width: 70%;
+  height: 10%;
+  left: 15%;
+  background: radial-gradient(ellipse, var(--sea), transparent 69%);
+  opacity: 0.17;
+  transition: opacity 0.6s;
+}
+.rp-wrap {
+  max-width: 1760px;
+  margin: auto;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  padding: 0 5.6%;
+}
+.rp-wrap header {
+  min-height: clamp(78px, 11vh, 106px);
+  z-index: 3;
+}
+.rp-wrap header > a {
+  font-size: 23px;
+  letter-spacing: -0.055em;
+}
+.rp-split {
+  display: grid;
+  grid-template-columns: 53% 47%;
+  align-items: center;
+  flex: 1;
+  padding: 2vh 0 3vh;
+}
+.rp-label,
+.rp-wrap footer {
+  font:
+    12px var(--font-geist-mono),
+    monospace;
+  letter-spacing: 0.085em;
+  text-transform: uppercase;
+  color: var(--text);
+}
+.rp-label {
+  display: flex;
+  align-items: center;
+}
+.rp-label:before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--copper);
+  margin-right: 12px;
+  box-shadow: 0 0 0 4px #aa582f13;
+}
+#hero-heading {
+  font:
+    700 clamp(40px, 5.55vw, 96px)/1 RP-DM,
+    Arial,
+    sans-serif;
+  letter-spacing: -0.061em;
+  margin: 0.43em 0 0.22em;
+}
+.rp-mask {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.12em;
+  margin-bottom: -0.12em;
+}
+.rp-mask > span {
+  display: block;
+}
+.rp-hero em {
+  display: block;
+  font:
+    italic clamp(24px, 3.05vw, 54px)/1.27 RP-Play,
+    Georgia,
+    serif;
+  letter-spacing: -0.035em;
+  color: var(--sea);
+}
+.rp-copy {
+  font-size: clamp(16px, 1.32vw, 21px);
+  line-height: 1.55;
+  max-width: 44ch;
+  color: var(--text);
+  margin: 1.5em 0 1.8em;
+}
+.rp-wrap footer {
+  font-size: 11px;
+  min-height: 76px;
+}
+.rp-caption {
+  color: var(--copper);
+}
+.rp-play {
+  display: flex;
+  margin-left: auto;
+  align-items: center;
+  gap: 24px;
+}
+.rp-play button {
+  text-transform: uppercase;
+  letter-spacing: inherit;
+  padding: 8px 0;
+}
+.rp-wrap footer :is(a, button):hover {
+  color: var(--sea);
+}
+.rp-hero .rp-shell {
+  position: relative;
+  overflow: hidden;
+}
+.rp-hero [data-action="primary"] .rp-shell {
+  background: linear-gradient(#ffffff0b, #0002), var(--sea);
+  border: 1px solid #fff9;
+  color: var(--base);
+  font-size: 16px;
+  box-shadow:
+    0 8px 19px #17534c25,
+    inset 0 1px 3px #fff7;
+}
+.rp-hero [data-action="outline"] .rp-shell {
+  padding: 8px 0;
+  border: 0;
+  border-bottom: 1px solid var(--copper);
+  border-radius: 0;
+  font-size: 16px;
+}
+.rp-hero [data-action] .rp-shell:before {
+  content: "";
+  inset: 0;
+  position: absolute;
+  opacity: 0;
+  background: radial-gradient(
+    ellipse 60px 55px at var(--mx, 50%) var(--my, 50%),
+    transparent 18%,
+    #d2fff92e 48%,
+    #fbc89055 52%,
+    transparent 85%
+  );
+  transition: opacity 0.35s;
+}
+.rp-hero [data-action]:not([data-action="outline"]):hover .rp-shell:before {
+  opacity: 1;
+}
+.rp-hero [data-hero-copy] {
+  transition: filter 0.45s;
+}
+.rp-hero[data-adjusting="true"] [data-hero-copy] {
+  filter: blur(2px) opacity(0.25);
+}
+.rp-hero :is(em, .rp-label, .rp-copy, footer, .rp-shell, #lights) {
+  transition:
+    color 0.68s,
+    background-color 0.76s,
+    box-shadow 0.35s,
+    scale 0.23s;
+}
+.rp-hero #panel {
+  line-height: 1.3;
+}
+.rp-hero #panel input {
+  touch-action: pan-y;
+}
+.rp-hero #panel .controls > div + div {
+  margin-top: 7px;
+}
+.rp-hero #panel .controls > div {
+  line-height: 1.1;
+}
+@media (max-width: 990px) {
+  .rp-label {
+    font-size: 10px;
+  }
+  .rp-wrap header > a {
+    font-size: 20px;
+  }
+}
+@media (max-width: 767px) {
+  .rp-split {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: stretch;
+    padding: 38px 0 0;
+  }
+  .rp-wrap header {
+    min-height: 74px;
+    gap: 4px;
+  }
+  .rp-wrap header > a {
+    font-size: 18px;
+  }
+  #hero-heading {
+    font-size: min(10.2vw, 62px);
+    margin-top: 24px;
+  }
+  .rp-hero em {
+    font-size: min(5.9vw, 35px);
+  }
+  .rp-copy {
+    margin: 20px 0 22px;
+  }
+  .rp-hero [data-action="primary"] .rp-shell,
+  .rp-hero [data-action="outline"] .rp-shell {
+    font-size: 14px;
+  }
+  .rp-wrap footer {
+    font-size: 10px;
+    gap: 7px;
+    padding: 15px 0;
+  }
+  .rp-play {
+    width: 100%;
+    justify-content: space-between;
+  }
+  .rp-hero::after {
+    mask-image: radial-gradient(ellipse 57% 27% at 50% 72%, black, transparent);
+  }
+}
+@media (max-width: 365px) {
+  .rp-wrap header > a {
+    font-size: 15px;
+  }
+  .rp-wrap [data-action="compact"] .rp-shell {
+    padding: 10px;
+  }
+  .rp-label {
+    letter-spacing: 0.04em;
+  }
+}
+
+.rp-hero #rays {
+  position: absolute;
+  top: 0;
+  right: -6%;
+  width: 98%;
+  height: 110%;
+  pointer-events: none;
+  z-index: -1;
+  transform: skewX(-12deg);
+  background: repeating-linear-gradient(
+    -35deg,
+    transparent 0 38px,
+    var(--slat) 40px 64px,
+    transparent 68px 81px
+  );
+  filter: blur(6px);
+  opacity: var(--shade);
+  mask-image: radial-gradient(
+    ellipse 72% 104% at right top,
+    black 5%,
+    transparent
+  );
+  -webkit-mask-image: radial-gradient(
+    ellipse 72% 104% at right top,
+    black 5%,
+    transparent
+  );
+}
+.rp-hero[data-ready="false"] #rays {
+  opacity: 0;
+}
+.rp-hero #rain {
+  pointer-events: none;
+  overflow: hidden;
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 57%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 0.5s;
+  z-index: -1;
+}
+.rp-hero[data-weather="3"][data-ready="true"] #rain {
+  opacity: 0.65;
+}
+.rp-hero #rain i {
+  position: absolute;
+  top: 0;
+  height: 42px;
+  width: 1px;
+  background: linear-gradient(transparent, #4c779959);
+  animation: rainfall 1.55s linear infinite;
+  animation-play-state: paused;
+}
+.rp-hero[data-weather="3"][data-still="false"][data-ready="true"] #rain i {
+  animation-play-state: running;
+}
+@keyframes rainfall {
+  from {
+    transform: translate(0, -7vh) rotate(11deg);
+  }
+  to {
+    transform: translate(-21vh, 115vh) rotate(11deg);
+  }
+}
+.rp-hero .tools,
+.rp-hero #lights,
+.rp-hero .handle,
+.rp-hero .bar,
+.rp-hero .controls label,
+.rp-hero .bottom {
+  display: flex;
+  align-items: center;
+}
+.rp-hero #lights {
+  margin-right: 12px;
+  border: 1px solid var(--line);
+  padding: 0 15px;
+  height: 44px;
+  border-radius: 36px;
+  background: #ffffff20;
+  box-shadow:
+    inset 0 1px 1px #fffc,
+    0 3px 8px #14271b07;
+  font-size: 14px;
+  font-weight: bold;
+}
+.rp-hero #lights svg {
+  width: 19px;
+  height: 19px;
+  margin-right: 9px;
+  color: var(--copper);
+}
+.rp-hero #lights:hover,
+.rp-hero #lights[aria-expanded="true"] {
+  background: var(--glass);
+  border-color: var(--copper);
+}
+.rp-hero #panel {
+  position: fixed;
+  z-index: 80;
+  right: 5.6vw;
+  top: clamp(78px, 11vh, 106px);
+  width: min(366px, 94vw);
+  max-height: calc(100vh - 120px);
+  overflow: auto;
+  border-radius: 26px;
+  padding: 18px 20px 16px;
+  background: var(--glass);
+  backdrop-filter: blur(26px) saturate(140%);
+  -webkit-backdrop-filter: blur(26px) saturate(140%);
+  border: 1px solid #ffffff9e;
+  box-shadow:
+    inset 0 1px 1px #fff9,
+    inset 0 -1px 2px #ffffff42,
+    0 20px 55px #1b302735,
+    0 2px 5px #12281a12;
+  animation: none;
+}
+.rp-hero #panel[hidden] {
+  display: none;
+}
+.rp-hero .handle {
+  justify-content: space-between;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+.rp-hero .handle strong {
+  letter-spacing: -0.045em;
+  font-size: 21px;
+}
+.rp-hero .handle strong:before {
+  content: "⠿";
+  font: 17px sans-serif;
+  letter-spacing: 0;
+  color: var(--sea);
+  margin-right: 8px;
+}
+.rp-hero #shut {
+  width: 33px;
+  height: 33px;
+  font-size: 23px;
+  line-height: 1;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+}
+.rp-hero .bar {
+  justify-content: space-between;
+  margin: 18px 0 14px;
+}
+.rp-hero .bar button {
+  font-size: 11px;
+  min-height: 62px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+.rp-hero .bar b {
+  width: 39px;
+  height: 39px;
+  display: block;
+  border-radius: 50%;
+  margin-bottom: 9px;
+  background:
+    radial-gradient(circle at 29% 20%, #fffe 3%, transparent 30%),
+    linear-gradient(148deg, var(--a) 16%, var(--b) 73%);
+  box-shadow:
+    inset 0 1px 3px white,
+    inset -2px -5px 9px #1b212536,
+    0 3px 6px #29231620;
+  position: relative;
+  transition: transform 0.22s;
+}
+.rp-hero .bar button:hover b {
+  transform: translateY(-2px);
+}
+.rp-hero .bar button[aria-pressed="true"] b:after {
+  content: "";
+  position: absolute;
+  top: -5px;
+  bottom: -5px;
+  right: -5px;
+  left: -5px;
+  border: 2px solid var(--sea);
+  border-radius: 50%;
+}
+.rp-hero .bar button[aria-pressed="true"] {
+  font-weight: bold;
+  color: var(--sea);
+}
+.rp-hero .controls {
+  border-top: 1px solid var(--line);
+  padding: 12px 0;
+}
+.rp-hero .controls label {
+  font-size: 13px;
+  justify-content: space-between;
+  font-weight: 700;
+}
+.rp-hero .controls output {
+  font: 12px monospace;
+  color: var(--sea);
+}
+.rp-hero .controls input {
+  width: 100%;
+  accent-color: var(--sea);
+  margin: 2px 0 7px;
+  height: 26px;
+  cursor: pointer;
+  display: block;
+}
+.rp-hero .controls input:last-child {
+  margin-bottom: 0;
+}
+.rp-hero .bottom {
+  border-top: 1px solid var(--line);
+  padding-top: 13px;
+  justify-content: space-between;
+  font-size: 13px;
+}
+.rp-hero .bottom button {
+  padding: 7px 5px;
+  color: var(--sea);
+  font-weight: 700;
+}
+.rp-hero .bottom #apply {
+  background: var(--sea);
+  color: var(--base);
+  border-radius: 30px;
+  padding: 9px 20px;
+}
+@supports not (backdrop-filter: blur(5px)) {
+  .rp-hero #panel {
+    background: var(--base);
+  }
+}
+@media (max-width: 990px) {
+  .rp-hero #lights span {
+    display: none;
+  }
+  .rp-hero #lights svg {
+    margin: auto;
+  }
+  .rp-hero #lights {
+    width: 42px;
+    height: 42px;
+    padding: 0;
+    margin-right: 7px;
+  }
+  .rp-hero [data-action="compact"] .rp-shell {
+    padding: 11px 13px;
+  }
+}
+@media (max-width: 760px) {
+  .rp-hero #panel {
+    position: fixed;
+    top: auto;
+    bottom: 10px;
+    right: 50%;
+    translate: 50% 0;
+    animation: none;
+    max-height: 86vh;
+    max-height: 86dvh;
+  }
+  .rp-hero .handle {
+    cursor: auto;
+  }
+  .rp-hero .handle strong:before {
+    display: none;
+  }
+  .rp-hero:before {
+    background:
+      radial-gradient(ellipse 65% 28% at 54% 71%, var(--rp-glow), transparent),
+      radial-gradient(ellipse 55% 27% at 99% 81%, var(--rp-wash), transparent);
+  }
+  .rp-hero #rain {
+    width: 100%;
+  }
+  .rp-hero #rays {
+    height: 92%;
+  }
+}
+@media (max-width: 360px) {
+  .rp-hero .tools .pill svg {
+    display: none;
+  }
+  .rp-hero [data-action="compact"] .rp-shell {
+    padding: 11px 9px;
+  }
+  .rp-hero #panel {
+    padding: 14px;
+  }
+}
+@media (min-width: 761px) {
+  .rp-hero #panel {
+    right: auto;
+    left: 6%;
+    top: clamp(90px, calc(50vh - 196px), 300px);
+  }
+}
+@media (max-width: 760px) {
+  .rp-hero #panel {
+    top: 74px;
+    bottom: auto;
+    max-height: calc(100vh - 84px);
+    max-height: calc(100dvh - 84px);
+    padding: 12px 18px;
+  }
+  .rp-hero .bar {
+    margin: 10px 0;
+  }
+  .rp-hero .controls {
+    padding: 8px 0;
+  }
+  .rp-hero .controls input {
+    margin: 0 0 2px;
+  }
+  .rp-hero .bottom {
+    padding-top: 6px;
+  }
+}
+.rp-hero .controls input {
+  appearance: none;
+  -webkit-appearance: none;
+  background: transparent;
+  cursor: ew-resize;
+}
+.rp-hero .controls input::-webkit-slider-runnable-track {
+  height: 5px;
+  background: linear-gradient(
+    90deg,
+    var(--sea) var(--amount),
+    var(--line) var(--amount)
+  );
+  border-radius: 10px;
+}
+.rp-hero .controls input::-webkit-slider-thumb {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  margin-top: -6.5px;
+  box-shadow:
+    0 2px 4px #0b202644,
+    0 0 0 1px var(--line);
+  background:
+    radial-gradient(circle at 33% 22%, white 2%, #fff7 18%, transparent 55%),
+    linear-gradient(155deg, #fffc, var(--sea));
+  border: 1px solid #ffffffc9;
+}
+.rp-hero .controls input::-moz-range-track {
+  height: 5px;
+  background: var(--line);
+  border-radius: 10px;
+}
+.rp-hero .controls input::-moz-range-progress {
+  background: var(--sea);
+}
+.rp-hero .controls input::-moz-range-thumb {
+  background: var(--sea);
+  border: 2px solid white;
+  border-radius: 100%;
+}
+.rp-hero .controls input:focus-visible {
+  outline: 2px solid var(--copper);
+  outline-offset: 1px;
+}
+.rp-hero:before {
+  transition: opacity 0.16s;
+}
+.rp-hero #rays {
+  transition: opacity 0.22s;
+}
+.rp-hero #lights,
+.rp-hero #lights:hover,
+.rp-hero #lights[aria-expanded="true"],
+.rp-hero [data-action="compact"] .rp-shell,
+.rp-hero #shut {
+  background:
+    linear-gradient(145deg, #ffffff59, #ffffff08 42%, #fff2 92%),
+    color-mix(in srgb, var(--base) 18%, transparent);
+  border: 1px solid #ffffff88;
+  backdrop-filter: blur(5px) saturate(140%);
+  box-shadow:
+    0 0 0 1px #46311b16,
+    inset 0 1px 1px #fffe,
+    inset 0 -2px 3px #55372215,
+    0 4px 12px #3825170d;
+  transition:
+    box-shadow 0.32s,
+    scale 0.28s;
+}
+.rp-hero #lights:hover,
+.rp-hero [data-action="compact"] .rp-shell:hover,
+.rp-hero #lights[aria-expanded="true"] {
+  box-shadow:
+    inset 0 1px 1px #fffe,
+    inset 0 -2px 3px #55372220,
+    0 5px 16px #132f3d20,
+    0 0 0 1px var(--line);
+}
+.rp-hero #lights {
+  min-width: 118px;
+  justify-content: center;
+}
+.rp-hero #lights svg {
+  transition: transform 0.62s cubic-bezier(0.16, 0.86, 0.3, 1);
+}
+.rp-hero #lights[aria-expanded="true"] svg {
+  transform: rotate(110deg);
+}
+.rp-hero #panel {
+  --px: 25%;
+  --py: 8%;
+  --tint: color-mix(in srgb, var(--base) 47%, transparent);
+  width: min(382px, 94vw);
+  padding: 22px 24px 17px;
+  border-radius: 34px;
+  border: 1px solid #fffa;
+  background:
+    radial-gradient(ellipse 54% 28% at var(--px) var(--py), #fff3, transparent),
+    linear-gradient(140deg, #fff3, transparent 38%, #fff1 90%), var(--tint);
+  backdrop-filter: blur(14px) saturate(145%);
+  -webkit-backdrop-filter: blur(14px) saturate(145%);
+  box-shadow:
+    0 1px 2px #111b2530,
+    0 20px 55px -14px #2b211d50,
+    0 5px 14px #11211b12,
+    inset 0 2px 2px #fffc,
+    inset 0 -2px 3px #fff8,
+    inset 2px 0 3px #fff9,
+    inset -3px 0 6px #fff6,
+    inset 0 0 16px #30222412;
+  animation: none;
+  scrollbar-width: thin;
+}
+.rp-hero #panel.optical {
+  backdrop-filter: url(#panel-glass) saturate(138%);
+}
+.rp-hero #panel::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  padding: 1.7px;
+  background:
+    linear-gradient(
+      125deg,
+      #fff 0%,
+      #fff2 27%,
+      #ffffffdc 44%,
+      #fff1 58%,
+      #fff9 78%,
+      #fff2
+    ),
+    radial-gradient(ellipse 35% 32% at var(--px) var(--py), white, #fff0);
+  mask:
+    linear-gradient(black, black) content-box,
+    linear-gradient(black, black);
+  mask-composite: exclude;
+}
+.rp-hero #panel[data-closing] {
+  pointer-events: none;
+}
+.rp-hero[data-weather="4"] #panel {
+  --tint: #0a192970;
+}
+.rp-hero .handle strong {
+  display: flex;
+  align-items: center;
+  font-size: 20px;
+}
+.rp-hero .handle strong:before {
+  content: "";
+  width: 10px;
+  height: 17px;
+  background: radial-gradient(circle, currentColor 1.2px, transparent 1.4px) 0
+    0/5px 5px;
+  margin-right: 9px;
+  opacity: 0.64;
+}
+.rp-hero #shut {
+  display: grid;
+  place-items: center;
+  padding-bottom: 3px;
+  line-height: 1;
+}
+.rp-hero .bar {
+  position: relative;
+  margin: 20px -4px 15px;
+}
+.rp-hero .bar button {
+  position: relative;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  min-width: 0;
+}
+.rp-hero .bar button[aria-pressed="true"] b:after {
+  display: none;
+}
+.rp-hero .bar b {
+  overflow: hidden;
+  box-shadow:
+    inset 1px 2px 2px #ffffffe6,
+    inset -2px -4px 5px #1d2f3c41,
+    inset 0 -2px 2px #ffffffc4,
+    0 4px 8px #253e4730;
+  transition: transform 0.4s cubic-bezier(0.22, 0.96, 0.25, 1.35);
+}
+.rp-hero .bar b:before,
+.rp-hero .bar b:after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+}
+.rp-hero .bar b:before {
+  inset: 3px 6px 49% 5px;
+  background: linear-gradient(#fffd, #fff1);
+  transform: rotate(-20deg);
+}
+.rp-hero .bar b:after {
+  inset: 58% 4px 3px 7px;
+  box-shadow: inset -1px -3px 2px #fff9;
+  transform: rotate(-19deg);
+}
+.rp-hero .bar button:hover b {
+  transform: translateY(-2px) scale(1.07);
+}
+.rp-hero .bar button:active b {
+  transform: scale(0.91);
+}
+.rp-hero #halo {
+  position: absolute;
+  pointer-events: none;
+  left: 10%;
+  top: calc(50% - 11px);
+  height: 51px;
+  width: 51px;
+  margin: -25.5px;
+  border-radius: 100%;
+  border: 1.6px solid var(--sea);
+  box-shadow:
+    0 0 0 1px #fffb,
+    inset 0 1px 4px #fff9;
+  transition: left 0.47s cubic-bezier(0.26, 0.91, 0.26, 1.08);
+}
+.rp-hero .controls input {
+  height: 30px;
+}
+.rp-hero .controls output {
+  font: 600 12px DM;
+  letter-spacing: 0.01em;
+  font-variant-numeric: tabular-nums;
+}
+.rp-hero .controls input::-webkit-slider-runnable-track {
+  height: 7px;
+  box-shadow:
+    inset 0 1px 2px #16262038,
+    0 1px 1px #fffb;
+}
+.rp-hero .controls input::-webkit-slider-thumb {
+  margin-top: -7.5px;
+  height: 22px;
+  width: 32px;
+  border-radius: 20px;
+  background:
+    linear-gradient(170deg, #ffffffd9, #fff2 55%, #ffffffa6),
+    color-mix(in srgb, var(--sea) 33%, transparent);
+  border: 1px solid #fff9;
+  box-shadow:
+    0 2px 4px #1429364a,
+    inset 0 1px 1px #fffd,
+    inset 0 -2px 3px #fff9,
+    0 0 0 1px #13222c1f;
+  transition: transform 0.24s;
+}
+.rp-hero .controls input:active::-webkit-slider-thumb {
+  transform: scale(1.12, 1.14);
+}
+.rp-hero .bottom #apply {
+  padding: 10px 24px;
+  background: linear-gradient(#fff2, #0001), var(--sea);
+  box-shadow:
+    inset 0 1px 1px #fff8,
+    0 3px 8px #132a2b24;
+}
+.rp-hero .bottom button,
+.rp-hero #shut {
+  transition: scale 0.25s;
+}
+.rp-hero .bottom button:active,
+.rp-hero #shut:active,
+.rp-hero #lights:active {
+  scale: 0.94;
+}
+@media (min-width: 761px) {
+  .rp-hero #panel {
+    left: clamp(32px, 12vw, 270px);
+    top: max(80px, calc(50vh - 210px));
+  }
+}
+@media (max-width: 990px) {
+  .rp-hero #lights {
+    min-width: 42px;
+  }
+}
+@media (max-width: 760px) {
+  .rp-hero #panel {
+    padding: 13px 20px;
+    border-radius: 30px;
+  }
+  .rp-hero .handle strong:before {
+    display: none;
+  }
+  .rp-hero .bar {
+    margin: 12px 0;
+  }
+  .rp-hero .controls input {
+    height: 26px;
+  }
+}
+@media (max-width: 355px) {
+  .rp-hero #panel {
+    padding: 12px 14px;
+  }
+  .rp-hero .bar button {
+    font-size: 10px;
+  }
+  .rp-hero .bar b {
+    width: 34px;
+    height: 34px;
+  }
+  .rp-hero #halo {
+    width: 44px;
+    height: 44px;
+    margin: -22px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rp-hero * {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+@supports not (background: color-mix(in srgb, white 40%, transparent)) {
+  .rp-hero #panel {
+    --tint: #fff9eea6;
+  }
+  .rp-hero .controls input::-webkit-slider-thumb {
+    background: linear-gradient(#fff, var(--sea));
+  }
+}
+@supports not (backdrop-filter: blur(5px)) {
+  .rp-hero #panel {
+    background: var(--glass);
+  }
+}
+@supports not (mask-composite: exclude) {
+  .rp-hero #panel::before {
+    display: none;
+  }
+}
+.rp-hero #panel .handle,
+.rp-hero #panel .controls,
+.rp-hero #panel .bar,
+.rp-hero #panel .bottom {
+  position: relative;
+}
+.rp-hero #panel button:focus:not(:focus-visible) {
+  outline: none;
+}
+.rp-hero #panel button:focus-visible {
+  outline: 2px solid var(--sea);
+  outline-offset: 2px;
+  border-radius: 16px;
+}
+.rp-hero #panel:has(.handle:active) {
+  cursor: grabbing;
+}
+@media (min-width: 761px) {
+}
+@media (prefers-reduced-motion: no-preference) {
+  .rp-hero #rain {
+    transition: opacity 0.76s ease;
+  }
+}
+
+@property --rp-glow {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #82d9c3ad;
+}
+@property --rp-wash {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #eeb48d99;
+}
+.rp-hero {
+  transition:
+    background-color 0.76s,
+    color 0.65s,
+    --rp-glow 0.76s,
+    --rp-wash 0.76s;
+}
+.rp-hero #panel {
+  --tint: color-mix(in srgb, var(--base) 62%, transparent);
+  transition: background-color 0.45s;
+}
+.rp-hero[data-adjusting="true"] [data-hero-copy] {
+  filter: blur(5px) opacity(0.16);
+}
+.rp-hero #panel .controls input {
+  margin: 2px 0 0;
+}
+.rp-hero #panel .bar button {
+  font-family: RP-DM, sans-serif;
+}
+.rp-hero [data-hero-scene] canvas {
+  touch-action: pan-y;
+}
+.rp-hero[data-still="true"] #rain i {
+  animation-play-state: paused;
+}
+@media (prefers-reduced-motion: reduce) {
+  .rp-hero,
+  .rp-hero::before,
+  .rp-hero::after {
+    transition: none !important;
+  }
+}
+@media (prefers-reduced-motion: reduce) { .rp-hero .rp-play {display:none} }

@@ -1,0 +1,60 @@
+/* Studio lighting inherits the active preset from HeroContent. */
+#about.rp-bio {
+  --accent:var(--sea);
+  --muted:var(--text);
+  --border:var(--line);
+  isolation:isolate;
+  overflow:clip;
+  position:relative;
+  background:var(--base);
+  color:var(--ink);
+  font-family:RP-DM,Arial,sans-serif;
+  transition:background-color .76s,color .68s;
+}
+.rp-bio::before {
+  content:""; position:absolute; inset:0; z-index:-1; pointer-events:none;
+  background:radial-gradient(ellipse 36% 60% at 22% 54%,var(--rp-glow),transparent),
+    radial-gradient(ellipse 33% 57% at 7% 72%,var(--rp-wash),transparent 90%);
+  opacity:var(--intensity);
+}
+.rp-bio-row { width:100%;max-width:1312px;margin-inline:auto; }
+.rp-bio .text-accent,.rp-bio .rp-disciplines,.rp-bio figure button>span:last-child span {color:var(--sea)}
+.rp-bio .text-muted {color:var(--text)}
+.rp-bio h2 {font-size:clamp(2.7rem,5.45vw,5.6rem);letter-spacing:-.06em}
+.rp-bio h2 em {
+  font-family:RP-Play,Georgia,serif;font-weight:400;font-style:italic;
+  color:var(--sea);letter-spacing:-.045em;line-height:1.22;
+}
+.rp-bio .rp-disciplines {line-height:1.75;letter-spacing:.065em}
+.rp-print {
+  position:relative;isolation:isolate;
+  width:min(100%,454px,calc(57svh + 24px));margin:auto;
+  border:1px solid #ffffffac;border-radius:32px;
+  padding:11px 11px 0;
+  background:linear-gradient(135deg,#ffffff52,transparent 44%,#ffffff18);
+  box-shadow:0 26px 55px -28px #1c282f61, inset 0 1px 3px #ffffff86;
+}
+.rp-print::before,.rp-print::after {
+  content:"";position:absolute;pointer-events:none;z-index:-1;
+  inset:7% -8%;border:1px solid var(--line);border-radius:50%;transform:rotate(-27deg);
+}
+.rp-print::after {inset:14% -13%;border-style:dashed;transform:rotate(26deg)}
+.rp-print figure {position:relative}
+.rp-print button>span:first-child {border-radius:22px}
+.rp-print button>span:last-child {padding-inline:10px;margin-top:0;min-height:50px}
+.rp-print button:focus-visible {outline-color:var(--sea)}
+.rp-bio .rp-shell {
+  border:1px solid var(--line);color:var(--ink);
+  background:var(--glass);box-shadow:inset 0 1px 1px #ffffff65,0 7px 16px -10px #22190f45;
+}
+.rp-bio a:hover .rp-shell,.rp-bio a:focus-visible .rp-shell {background:var(--sea);color:var(--base)}
+@media (prefers-reduced-motion:no-preference) {
+  .rp-bio[data-still=false] .rp-print::after {animation:rp-orbit-drift 10s ease-in-out infinite alternate}
+  @keyframes rp-orbit-drift {to{transform:rotate(39deg) scale(.96)}}
+}
+@media(max-width:767px) {
+  .rp-bio::before {background:radial-gradient(ellipse 70% 32% at 26% 27%,var(--rp-glow),transparent)}
+  .rp-bio h2 {font-size:clamp(2.45rem,12vw,4rem)}
+  .rp-print {width:min(94%,370px)}
+}
+@media(prefers-reduced-motion:reduce) {#about.rp-bio{transition:none}}
