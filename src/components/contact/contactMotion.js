@@ -212,6 +212,43 @@ button:focus-visible,#contact a:focus-visible,summary:focus-visible{outline:2px 
  #contact .local time{font-size:11px}
  #contact #chips button{font-size:12px}
 }
+/* RP postal edition v2. The front and back never share a 3D stacking context. */
+#contact #postage{appearance:none;-webkit-appearance:none;display:block;overflow:visible;perspective:none;filter:none;isolation:isolate;touch-action:manipulation;box-shadow:0 23px 34px -12px #0011274a}
+#contact #stamp3d{transform:none;transform-style:flat;transition:none}
+#contact #stamp3d>span{backface-visibility:visible;-webkit-backface-visibility:visible;transform:none;visibility:visible;opacity:1;mask:none;-webkit-mask:none;clip-path:polygon(0% 0%,1.2% 0%,1.6% 0.68%,2.5% 1%,3.4% 0.68%,3.8% 0%,5% 0%,6.2% 0%,6.6% 0.68%,7.5% 1%,8.4% 0.68%,8.8% 0%,10% 0%,11.2% 0%,11.6% 0.68%,12.5% 1%,13.4% 0.68%,13.8% 0%,15% 0%,16.2% 0%,16.6% 0.68%,17.5% 1%,18.4% 0.68%,18.8% 0%,20% 0%,21.2% 0%,21.6% 0.68%,22.5% 1%,23.4% 0.68%,23.8% 0%,25% 0%,26.2% 0%,26.6% 0.68%,27.5% 1%,28.4% 0.68%,28.8% 0%,30% 0%,31.2% 0%,31.6% 0.68%,32.5% 1%,33.4% 0.68%,33.8% 0%,35% 0%,36.2% 0%,36.6% 0.68%,37.5% 1%,38.4% 0.68%,38.8% 0%,40% 0%,41.2% 0%,41.6% 0.68%,42.5% 1%,43.4% 0.68%,43.8% 0%,45% 0%,46.2% 0%,46.6% 0.68%,47.5% 1%,48.4% 0.68%,48.8% 0%,50% 0%,51.2% 0%,51.6% 0.68%,52.5% 1%,53.4% 0.68%,53.8% 0%,55% 0%,56.2% 0%,56.6% 0.68%,57.5% 1%,58.4% 0.68%,58.8% 0%,60% 0%,61.2% 0%,61.6% 0.68%,62.5% 1%,63.4% 0.68%,63.8% 0%,65% 0%,66.2% 0%,66.6% 0.68%,67.5% 1%,68.4% 0.68%,68.8% 0%,70% 0%,71.2% 0%,71.6% 0.68%,72.5% 1%,73.4% 0.68%,73.8% 0%,75% 0%,76.2% 0%,76.6% 0.68%,77.5% 1%,78.4% 0.68%,78.8% 0%,80% 0%,81.2% 0%,81.6% 0.68%,82.5% 1%,83.4% 0.68%,83.8% 0%,85% 0%,86.2% 0%,86.6% 0.68%,87.5% 1%,88.4% 0.68%,88.8% 0%,90% 0%,91.2% 0%,91.6% 0.68%,92.5% 1%,93.4% 0.68%,93.8% 0%,95% 0%,96.2% 0%,96.6% 0.68%,97.5% 1%,98.4% 0.68%,98.8% 0%,100% 0%,100% 0.96%,99.15% 1.28%,98.75% 2%,99.15% 2.72%,100% 3.04%,100% 4%,100% 4.96%,99.15% 5.28%,98.75% 6%,99.15% 6.72%,100% 7.04%,100% 8%,100% 8.96%,99.15% 9.28%,98.75% 10%,99.15% 10.72%,100% 11.04%,100% 12%,100% 12.96%,99.15% 13.28%,98.75% 14%,99.15% 14.72%,100% 15.04%,100% 16%,100% 16.96%,99.15% 17.28%,98.75% 18%,99.15% 18.72%,100% 19.04%,100% 20%,100% 20.96%,99.15% 21.28%,98.75% 22%,99.15% 22.72%,100% 23.04%,100% 24%,100% 24.96%,99.15% 25.28%,98.75% 26%,99.15% 26.72%,100% 27.04%,100% 28%,100% 28.96%,99.15% 29.28%,98.75% 30%,99.15% 30.72%,100% 31.04%,100% 32%,100% 32.96%,99.15% 33.28%,98.75% 34%,99.15% 34.72%,100% 35.04%,100% 36%,100% 36.96%,99.15% 37.28%,98.75% 38%,99.15% 38.72%,100% 39.04%,100% 40%,100% 40.96%,99.15% 41.28%,98.75% 42%,99.15% 42.72%,100% 43.04%,100% 44%,100% 44.96%,99.15% 45.28%,98.75% 46%,99.15% 46.72%,100% 47.04%,100% 48%,100% 48.96%,99.15% 49.28%,98.75% 50%,99.15% 50.72%,100% 51.04%,100% 52%,100% 52.96%,99.15% 53.28%,98.75% 54%,99.15% 54.72%,100% 55.04%,100% 56%,100% 56.96%,99.15% 57.28%,98.75% 58%,99.15% 58.72%,100% 59.04%,100% 60%,100% 60.96%,99.15% 61.28%,98.75% 62%,99.15% 62.72%,100% 63.04%,100% 64%,100% 64.96%,99.15% 65.28%,98.75% 66%,99.15% 66.72%,100% 67.04%,100% 68%,100% 68.96%,99.15% 69.28%,98.75% 70%,99.15% 70.72%,100% 71.04%,100% 72%,100% 72.96%,99.15% 73.28%,98.75% 74%,99.15% 74.72%,100% 75.04%,100% 76%,100% 76.96%,99.15% 77.28%,98.75% 78%,99.15% 78.72%,100% 79.04%,100% 80%,100% 80.96%,99.15% 81.28%,98.75% 82%,99.15% 82.72%,100% 83.04%,100% 84%,100% 84.96%,99.15% 85.28%,98.75% 86%,99.15% 86.72%,100% 87.04%,100% 88%,100% 88.96%,99.15% 89.28%,98.75% 90%,99.15% 90.72%,100% 91.04%,100% 92%,100% 92.96%,99.15% 93.28%,98.75% 94%,99.15% 94.72%,100% 95.04%,100% 96%,100% 96.96%,99.15% 97.28%,98.75% 98%,99.15% 98.72%,100% 99.04%,100% 100%,98.8% 100%,98.4% 99.32%,97.5% 99%,96.6% 99.32%,96.2% 100%,95% 100%,93.8% 100%,93.4% 99.32%,92.5% 99%,91.6% 99.32%,91.2% 100%,90% 100%,88.8% 100%,88.4% 99.32%,87.5% 99%,86.6% 99.32%,86.2% 100%,85% 100%,83.8% 100%,83.4% 99.32%,82.5% 99%,81.6% 99.32%,81.2% 100%,80% 100%,78.8% 100%,78.4% 99.32%,77.5% 99%,76.6% 99.32%,76.2% 100%,75% 100%,73.8% 100%,73.4% 99.32%,72.5% 99%,71.6% 99.32%,71.2% 100%,70% 100%,68.8% 100%,68.4% 99.32%,67.5% 99%,66.6% 99.32%,66.2% 100%,65% 100%,63.8% 100%,63.4% 99.32%,62.5% 99%,61.6% 99.32%,61.2% 100%,60% 100%,58.8% 100%,58.4% 99.32%,57.5% 99%,56.6% 99.32%,56.2% 100%,55% 100%,53.8% 100%,53.4% 99.32%,52.5% 99%,51.6% 99.32%,51.2% 100%,50% 100%,48.8% 100%,48.4% 99.32%,47.5% 99%,46.6% 99.32%,46.2% 100%,45% 100%,43.8% 100%,43.4% 99.32%,42.5% 99%,41.6% 99.32%,41.2% 100%,40% 100%,38.8% 100%,38.4% 99.32%,37.5% 99%,36.6% 99.32%,36.2% 100%,35% 100%,33.8% 100%,33.4% 99.32%,32.5% 99%,31.6% 99.32%,31.2% 100%,30% 100%,28.8% 100%,28.4% 99.32%,27.5% 99%,26.6% 99.32%,26.2% 100%,25% 100%,23.8% 100%,23.4% 99.32%,22.5% 99%,21.6% 99.32%,21.2% 100%,20% 100%,18.8% 100%,18.4% 99.32%,17.5% 99%,16.6% 99.32%,16.2% 100%,15% 100%,13.8% 100%,13.4% 99.32%,12.5% 99%,11.6% 99.32%,11.2% 100%,10% 100%,8.8% 100%,8.4% 99.32%,7.5% 99%,6.6% 99.32%,6.2% 100%,5% 100%,3.8% 100%,3.4% 99.32%,2.5% 99%,1.6% 99.32%,1.2% 100%,0% 100%,0% 99.04%,0.85% 98.72%,1.25% 98%,0.85% 97.28%,0% 96.96%,0% 96%,0% 95.04%,0.85% 94.72%,1.25% 94%,0.85% 93.28%,0% 92.96%,0% 92%,0% 91.04%,0.85% 90.72%,1.25% 90%,0.85% 89.28%,0% 88.96%,0% 88%,0% 87.04%,0.85% 86.72%,1.25% 86%,0.85% 85.28%,0% 84.96%,0% 84%,0% 83.04%,0.85% 82.72%,1.25% 82%,0.85% 81.28%,0% 80.96%,0% 80%,0% 79.04%,0.85% 78.72%,1.25% 78%,0.85% 77.28%,0% 76.96%,0% 76%,0% 75.04%,0.85% 74.72%,1.25% 74%,0.85% 73.28%,0% 72.96%,0% 72%,0% 71.04%,0.85% 70.72%,1.25% 70%,0.85% 69.28%,0% 68.96%,0% 68%,0% 67.04%,0.85% 66.72%,1.25% 66%,0.85% 65.28%,0% 64.96%,0% 64%,0% 63.04%,0.85% 62.72%,1.25% 62%,0.85% 61.28%,0% 60.96%,0% 60%,0% 59.04%,0.85% 58.72%,1.25% 58%,0.85% 57.28%,0% 56.96%,0% 56%,0% 55.04%,0.85% 54.72%,1.25% 54%,0.85% 53.28%,0% 52.96%,0% 52%,0% 51.04%,0.85% 50.72%,1.25% 50%,0.85% 49.28%,0% 48.96%,0% 48%,0% 47.04%,0.85% 46.72%,1.25% 46%,0.85% 45.28%,0% 44.96%,0% 44%,0% 43.04%,0.85% 42.72%,1.25% 42%,0.85% 41.28%,0% 40.96%,0% 40%,0% 39.04%,0.85% 38.72%,1.25% 38%,0.85% 37.28%,0% 36.96%,0% 36%,0% 35.04%,0.85% 34.72%,1.25% 34%,0.85% 33.28%,0% 32.96%,0% 32%,0% 31.04%,0.85% 30.72%,1.25% 30%,0.85% 29.28%,0% 28.96%,0% 28%,0% 27.04%,0.85% 26.72%,1.25% 26%,0.85% 25.28%,0% 24.96%,0% 24%,0% 23.04%,0.85% 22.72%,1.25% 22%,0.85% 21.28%,0% 20.96%,0% 20%,0% 19.04%,0.85% 18.72%,1.25% 18%,0.85% 17.28%,0% 16.96%,0% 16%,0% 15.04%,0.85% 14.72%,1.25% 14%,0.85% 13.28%,0% 12.96%,0% 12%,0% 11.04%,0.85% 10.72%,1.25% 10%,0.85% 9.28%,0% 8.96%,0% 8%,0% 7.04%,0.85% 6.72%,1.25% 6%,0.85% 5.28%,0% 4.96%,0% 4%,0% 3.04%,0.85% 2.72%,1.25% 2%,0.85% 1.28%,0% 0.96%)}
+#contact #stamp3d>.front{display:block}
+#contact #stamp3d>.back{display:none}
+#contact #postage.flip #stamp3d>.front{display:none}
+#contact #postage.flip #stamp3d>.back{display:flex}
+#contact #stamp3d .front svg{display:block;width:100%;height:100%}
+#contact #stamp3d .front:after{mix-blend-mode:normal;opacity:.55}
+#contact #postage #seal{z-index:2}
+#contact #postage .micro{font-size:11px;letter-spacing:.12em}
+#contact #postage:focus-visible{outline:2px solid var(--teal);outline-offset:6px}
+@media (hover:hover) and (pointer:fine){
+ #contact #postage.landed #stamp3d{transform:skewY(calc(var(--ry,0deg)*.22)) skewX(calc(var(--rx,0deg)*.16));transition:transform .22s}
+}
+#contact #stamp3d .back .sign{height:auto;max-height:42%;object-fit:contain}
+#rpVisitWrap{display:grid;place-items:center}
+#rpVisit{display:flex;align-items:center;position:relative;gap:14px;width:fit-content;max-width:100%;border-radius:16px;margin:24px 0 0;padding:0 18px 0 14px;border:1px solid var(--line);background:linear-gradient(118deg,color-mix(in srgb,var(--teal) 8%,transparent),transparent 57%,color-mix(in srgb,var(--gold) 8%,transparent)),var(--pane);box-shadow:0 14px 34px -15px #07162736,inset 0 1px #ffffff2e;color:var(--ink);text-align:left}
+#rpVisit[hidden],#rpVisit [hidden]{display:none}
+#rpVisit .rpMark{width:49px;color:var(--teal);flex:none;rotate:-7deg}
+#rpVisit .rpSeat,#rpVisit .rpStub{display:grid;align-content:center;gap:4px;padding:14px 0}
+#rpVisit .rpStub{position:relative;padding-left:19px;margin-left:5px;border-left:1px dashed var(--line);text-align:center}
+#rpVisit .rpStub:before,#rpVisit .rpStub:after{content:"";position:absolute;width:11px;height:11px;left:-6px;border-radius:50%;background:var(--paper)}
+#rpVisit .rpStub:before{top:-6px;border-bottom:1px solid var(--line)}
+#rpVisit .rpStub:after{bottom:-6px;border-top:1px solid var(--line)}
+#rpVisit #rpHello,#rpVisit .rpCaption{font:600 10px/1.4 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.1em;color:var(--mut)}
+#rpVisit .rpCaption{display:flex;align-items:center;justify-content:center;gap:6px}
+#rpVisit .rpCaption i{width:6px;height:6px;border-radius:50%;background:var(--teal)}
+#rpVisit strong{font:700 25px/1.12 RP-DM,Arial,sans-serif;letter-spacing:-.04em;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+#rpVisit #rpNumber{color:var(--teal)}
+#rpVisit #rpTotal{font-size:21px;line-height:28px}
+#rpVisit .rpDigit{display:inline-block}
+#rpVisit.is-stale .rpCaption i{background:var(--mut);animation:none}
+@media(max-width:390px){#rpVisit{gap:9px;padding:0 13px 0 10px}#rpVisit .rpMark{width:38px}#rpVisit .rpStub{padding-left:12px;margin-left:2px}#rpVisit #rpHello,#rpVisit .rpCaption{font-size:9px;letter-spacing:.06em}#rpVisit strong{font-size:21px}#rpVisit #rpTotal{font-size:18px;line-height:24px}}
+@media(prefers-reduced-motion:no-preference){.shell:not(.paused) #rpVisit:not(.is-stale) .rpCaption i{animation:rpSignal 2.4s ease-in-out infinite}}
+@keyframes rpSignal{50%{box-shadow:0 0 0 5px color-mix(in srgb,var(--teal) 12%,transparent)}}
 </style><div class="shell"><section id="contact" aria-label="Contact"><div class="container">
 <div class="kicker"><b>04 / Contact</b><div class="flex"><label class="switch">◐ <select id="theme" aria-label="Studio lighting"><option>Daylight</option><option>Golden</option><option>Dusk</option><option>Rain</option><option selected>Moonlit</option></select></label><button id="pause" aria-label="Pause motion">Ⅱ</button></div></div>
 <div class="lead unseen"><div><h2><span class="split">Let’s build</span><em class="split">what’s next.</em></h2>
@@ -269,6 +306,11 @@ button:focus-visible,#contact a:focus-visible,summary:focus-visible{outline:2px 
 <div class="rise" id="answers"></div></div>
 <footer class="unseen"><canvas id="net" aria-hidden="true"></canvas><div class="tiny">Always curious. Still building.</div>
 <h3><span class="split">Rudra <em>Patel.</em></span></h3><img class="sign" alt="Rudra Patel’s signature"><button id="egg">One last thing ✦</button>
+<div id="rpVisitWrap"><div id="rpVisit" hidden role="group" aria-label="Portfolio visitor count" title="One number per browser profile. The total updates every minute while visible.">
+<svg class="rpMark" viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="27" fill="none" stroke="currentColor"/><circle cx="30" cy="30" r="23" fill="none" stroke="currentColor" stroke-dasharray="1 3"/><g transform="rotate(-30 30 30)"><path d="M13 17L49 30L13 43L18 30Z" fill="var(--gold)"/><path d="M18 30H49L13 43Z" fill="currentColor"/><path d="M18 30L13 17L49 30L13 43Z M18 30H48" fill="none" stroke="var(--paper)" stroke-width="1.4"/></g></svg>
+<div class="rpSeat"><span id="rpHello">Portfolio</span><strong id="rpNumber" hidden></strong></div>
+<div class="rpStub" hidden><span class="rpCaption"><i></i>Total</span><strong id="rpTotal"></strong></div>
+</div></div>
 <div class="barEnd"><span>© <span id="year"></span> Rudra Patel · Designed &amp; built by me</span><button id="backTop">Back to top ↑</button></div></footer>
 </div></section>
 <svg id="trail" aria-hidden="true"><path/></svg><svg id="courier" aria-hidden="true" viewBox="0 0 60 60"><g transform="scale(.6)"><path d="M10 14L96 50 10 86 27 55 21 49 29 44Z" fill="#8a260e" stroke="#fff6e7" stroke-width="7" stroke-linejoin="round"/><path d="M10 14L96 50 28 45Z" fill="#ff8329"/><path d="M28 45L96 50 21 49Z" fill="#ffdc90"/><path d="M10 86L29 55 96 50Z" fill="#e24616"/><path d="M12 84L29 55 92 50 31 58Z" fill="#ffbc5c"/></g></svg>
@@ -436,7 +478,7 @@ export function mountContact(host, change) {
     const active = plane && offset > 0 && offset < 2.5 * H;
     const matrix = active ? wing.getScreenCTM() : null;
     const dest = matrix ? new DOMPoint(30, 30).matrixTransform(matrix) : null;
-    const goal = dest
+    const goal = stamp.classList.contains("flip") || offset >= H * .95 ? 1 : dest
       ? sat(
           offset /
             Math.max(H * 0.82, Math.min(H * 0.95, offset + dest.y - H * 0.46)),
@@ -445,7 +487,7 @@ export function mountContact(host, change) {
         ? 1
         : 0;
     progress =
-      still || !active
+      still || !active || stamp.classList.contains("flip") || offset >= H * .95
         ? goal
         : progress + (goal - progress) * (1 - Math.exp(-dt / 58));
     if (Math.abs(progress - goal) < 0.001) progress = goal;
@@ -551,15 +593,26 @@ export function mountContact(host, change) {
     stamp.style.removeProperty("--ry");
   };
   stamp.onclick = () => {
-    if (!stamp.classList.contains("landed")) {
-      host.scrollIntoView({ behavior: skip() ? "instant" : "smooth" });
-      return;
-    }
-    let b = stamp.classList.toggle("flip");
-    stamp.setAttribute("aria-pressed", b);
-    stamp.querySelector(".micro").textContent = b
-      ? "↻ Front of stamp"
-      : "↻ Flip stamp";
+    if (!stamp.classList.contains("landed")) { progress = 1; stamp.classList.add("landed"); }
+    const card = id("stamp3d");
+    if (card.dataset.turning) return;
+    const switchSide = () => {
+      const b = stamp.classList.toggle("flip");
+      stamp.setAttribute("aria-pressed", String(b));
+      queue();
+      stamp.querySelector(".micro").textContent = b ? "↻ Front of stamp" : "↻ Flip stamp";
+    };
+    if (skip() || !card.animate) { switchSide(); return; }
+    card.dataset.turning = "true";
+    const edge = "scaleX(.035) skewY(-6deg)";
+    const close = card.animate([{ transform:"scaleX(1)" }, { transform:edge }],
+      { duration:195, easing:"ease-in" });
+    close.finished.then(() => {
+      if (signal.aborted) return;
+      switchSide();
+      if (!skip()) return card.animate([{ transform:"scaleX(.035) skewY(6deg)" },
+        { transform:"scaleX(1)" }], { duration:285, easing:"cubic-bezier(.18,.84,.29,1)" }).finished;
+    }).catch(() => {}).finally(() => { delete card.dataset.turning; });
   };
   const sig = $("footer .sign");
   sig.src = $(".back .sign").src;
@@ -1076,6 +1129,110 @@ export function mountContact(host, change) {
       ? "You made it to the end. Even my debugger doesn’t always get this far."
       : "One last thing ✦";
   };
+  // RP visitor ticket v2. Keep the assigned number locally. A retry key expires on the server.
+  function mountVisitor() {
+    const slot = id("rpVisit"), label = id("rpNumber"), total = id("rpTotal");
+    const key = "rp:visitor:v1";
+    let shown = false, visible = false, busy = false, timer, last = 0;
+    const valid = n => Number.isSafeInteger(n) && n > 0;
+    const read = () => {
+      try { return localStorage.getItem(key) || ""; } catch { return ""; }
+    };
+    const save = value => {
+      try { localStorage.setItem(key, value); return read() === value; } catch { return false; }
+    };
+    const request = async action => {
+      const response = await fetch("/api/visitor", {
+        method: "POST", headers: { "Content-Type": "application/json", "X-Portfolio-Visit": action },
+        body: "{}", cache: "no-store", signal,
+      });
+      if (!response.ok) return null;
+      const { value } = await response.json();
+      return valid(value) ? value : null;
+    };
+    function display(number) {
+      if (signal.aborted || !valid(number)) return;
+      const numberText = "#" + String(number).padStart(4, "0");
+      label.textContent = numberText;
+      label.setAttribute("aria-label", numberText);
+      label.hidden = false;
+      id("rpHello").textContent = "You’re visitor";
+      slot.hidden = false;
+    }
+    async function issue() {
+      if (signal.aborted) return;
+      let entry = read();
+      if (valid(Number(entry))) { display(Number(entry)); return; }
+      if (!/^pending:[0-9a-f]{32}$/.test(entry)) {
+        entry = "pending:" + Array.from(crypto.getRandomValues(new Uint8Array(16)),
+          byte => byte.toString(16).padStart(2, "0")).join("");
+        if (!save(entry)) return;
+      }
+      const n = await request(entry.slice(8));
+      if (n && !signal.aborted) {
+        save(String(n));
+        display(n);
+        showTotal(n);
+      }
+    }
+    function showTotal(n) {
+      if (!valid(n) || signal.aborted || n < last) return;
+      last = n;
+      const text = n.toLocaleString("en-US");
+      const updated = total.textContent !== text;
+      total.textContent = text;
+      if (updated && visible && !skip()) total.animate?.([{opacity:.35,transform:"translateY(4px)"},{opacity:1,transform:"none"}],{duration:340});
+      total.parentElement.hidden = false;
+      slot.classList.remove("is-stale");
+      total.hidden = false;
+      slot.hidden = false;
+    }
+    async function refresh() {
+      clearTimeout(timer);
+      if (!visible || document.hidden || signal.aborted || busy) return;
+      busy = true;
+      slot.classList.add("is-stale");
+      try { showTotal(await request("total")); }
+      catch { /* Preserve the last confirmed count when offline. */ }
+      finally {
+        busy = false;
+        if (visible && !document.hidden && !signal.aborted) timer = setTimeout(refresh, 60000);
+      }
+    }
+    function start() {
+      if (shown || document.hidden || signal.aborted) return;
+      shown = true;
+      const work = navigator.locks?.request
+        ? navigator.locks.request(key, issue) : issue();
+      work.catch(() => {}).finally(() => {
+        if (!signal.aborted) watch.observe(slot.closest("footer"));
+      });
+    }
+    const entrance = new IntersectionObserver(entries => {
+      if (!entries.some(e => e.isIntersecting) || slot.hidden) return;
+      entrance.disconnect();
+      if (skip() || !label.animate || label.hidden) return;
+      const pieces = Array.from(label.textContent, digit => {
+        const part = document.createElement("span");
+        part.className = "rpDigit";
+        part.setAttribute("aria-hidden","true");
+        part.textContent = digit;
+        return part;
+      });
+      label.replaceChildren(...pieces);
+      pieces.forEach((el,i)=>el.animate([{opacity:.12,transform:"translateY(.4em)"},{opacity:1,transform:"none"}],
+        {duration:420,delay:i*48,easing:"cubic-bezier(.16,.8,.2,1)",fill:"backwards"}));
+    });
+    entrance.observe(slot);
+    const watch = new IntersectionObserver(entries => {
+      visible = entries[entries.length - 1].isIntersecting;
+      refresh();
+    });
+    document.addEventListener("visibilitychange", () => { start(); refresh(); }, {signal});
+    signal.addEventListener("abort", () => { watch.disconnect(); entrance.disconnect(); clearTimeout(timer); }, { once: true });
+    start();
+  }
+  mountVisitor();
   const net = id("net"),
     c = net.getContext("2d");
   let netFrame = 0,
