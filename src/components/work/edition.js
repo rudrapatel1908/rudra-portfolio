@@ -1,3 +1,4 @@
+import { mountScrollCipher } from "../ui/scrollCipher";
 // Each mount owns its canvas, timers and observers. Shadow styles stay inside Work.
 export function mountEdition(host) {
   const shadow = host.shadowRoot ?? host.attachShadow({mode:"open"});
@@ -189,6 +190,43 @@ dialog,.bar{background:var(--surface);color:var(--ink);border-color:var(--line)}
 :host([data-still="true"]) *, :host([data-still="true"]) *::before, :host([data-still="true"]) *::after{transition:none!important;animation:none!important}
 .edition{position:relative;isolation:isolate;overflow:clip;text-align:left;letter-spacing:normal}
 dialog{overscroll-behavior:contain}
+
+/* RP mobile sketchbook 1.0 */
+@media(max-width:850px){
+ main{width:min(90%,680px);margin:auto}
+ header{padding:12px 0 16px;row-gap:5px}
+ #replay{min-height:44px}
+ .spread{gap:18px;padding:clamp(25px,3.6svh,34px) 0 20px}
+ .stage{gap:clamp(18px,2.5svh,25px)}
+ .book{width:97%;max-width:620px}
+ .book:not(.inspect) canvas{touch-action:pan-y pinch-zoom}
+ .tools{gap:clamp(10px,3.2vw,18px)}
+ .tools button{width:46px;height:46px;flex:none;touch-action:manipulation}
+ .paging{min-width:64px;font-size:16px;font-variant-numeric:tabular-nums}
+ .details{gap:0}
+ #title{margin:6px 0 8px;font-size:clamp(40px,10.9vw,57px)}
+ #category{font-size:clamp(10px,2.6vw,12px)}
+ #summary{line-height:1.5;font-size:clamp(15px,3.94vw,17px);min-height:var(--copy-height,0px)}
+ .tags{margin-top:11px;flex-wrap:wrap;gap:7px}
+ .tags span{font-size:clamp(11px,2.9vw,13px)}
+ .tags span+span:before{margin-right:7px}
+ .actions{display:flex;gap:12px;align-items:center;margin-top:17px;max-width:440px}
+ .actions .primary{flex:1;min-height:49px;justify-content:space-between;font-size:14px;padding:0 9px 0 17px;gap:6px}
+ .actions .repo{min-height:47px;padding:0 10px;font-size:14px}
+ nav button{min-width:0;padding:18px 0 20px;gap:9px}
+ nav button[aria-current] .thumb{box-shadow:0 0 0 2px #fffaf0,0 0 0 3px var(--sea),0 5px 9px #2617071f}
+ nav .label{white-space:nowrap}
+ .case{padding:18px 5% max(30px,env(safe-area-inset-bottom))}
+ .case h2{font-size:clamp(36px,10vw,52px)}
+ .case img{margin:16px 0 20px}
+ dialog{max-height:100dvh}
+}
+@media(max-width:360px){
+ .actions .primary{padding-left:12px;font-size:13px}
+ .actions .repo{padding:0 5px;font-size:13px}
+ .tools{gap:7px}
+ nav .label{font-size:11px}
+}
 </style>
 <main>
 <header><small>02 / Work</small><h1>Project <em class="cipher" tabindex="0" aria-label="Sketchbook">Sketchbook</em></h1><button class="glass" id="replay"><svg viewBox="0 0 24 24"><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7"/></svg><span>Replay</span></button></header>
@@ -349,6 +387,41 @@ dialog{overscroll-behavior:contain}
       renderTurn(ctx, pages[index2], pages[target], n, direction);
     };
     let pending = null;
+    // Draw the existing page mesh at the finger position, at most once per frame.
+    let held=false, settling=false, pull=0, dragFrame=0;
+    function cancelPull(){
+      cancelAnimationFrame(dragFrame);dragFrame=0;settling=false;held=false;pull=0;
+    }
+    function paintPull(){
+      dragFrame=0;
+      draw(pull);
+      const page=pull>=.5?target:index2;
+      if(displayed!==page){displayed=page;onPage(page)}
+    }
+    function scrub(delta,progress){
+      if(!held||settling){
+        stop();started=true;clearCipher();held=true;
+        direction=delta>0;
+        target=(index2+delta+pages.length)%pages.length;
+      }
+      pull=Math.min(.995,Math.max(0,progress));
+      if(!paused&&!media.matches&&!dragFrame)dragFrame=requestAnimationFrame(paintPull);
+    }
+    function releasePull(commit){
+      if(!held)return;
+      cancelAnimationFrame(dragFrame);dragFrame=0;
+      settling=true;const from=pull, end=commit?1:0;
+      const startTime=performance.now();
+      const duration=paused||media.matches?0:Math.max(125,Math.abs(end-from)*(commit?455:290));
+      function finish(now){
+        const p=duration?Math.min(1,Math.max(0,(now-startTime)/duration)):1;
+        pull=from+(end-from)*(1-(1-p)**3);
+        paintPull();
+        if(p<1){dragFrame=requestAnimationFrame(finish);return}
+        cancelPull();target=displayed;settle();
+      }
+      finish(startTime);
+    }
     function stopIntro() {
       if(!auto)return;
       auto = false;
@@ -399,7 +472,7 @@ dialog{overscroll-behavior:contain}
     function go(next, forward = next > displayed) {
       started = true;
       const dest = (next + pages.length) % pages.length;
-      if (auto) stop();
+      if (held || auto) stop();
       if (frame) {
         pending = dest === target ? null : { dest, forward };
         return;
@@ -407,6 +480,7 @@ dialog{overscroll-behavior:contain}
       if (dest !== index2) begin(dest, forward, 760);
     }
     function replay() {
+      if(held)stop();
       started = true;
       stopIntro();
       pending = null;
@@ -420,6 +494,7 @@ dialog{overscroll-behavior:contain}
       time += 380;
     }
     function stop() {
+      cancelPull();
       pending = null;
       target = displayed;
       stopIntro();
@@ -437,7 +512,7 @@ dialog{overscroll-behavior:contain}
     media.addEventListener("change", stop);
     return {
 
-      busy:()=>auto || !!frame || !!pending,
+      scrub, releasePull, busy:()=>held || auto || !!frame || !!pending,
       go,
       replay,
       stop,
@@ -447,7 +522,7 @@ dialog{overscroll-behavior:contain}
       },
       step: (delta) => go((frame && !auto ? pending?.dest ?? target : displayed) + delta, delta > 0),
       destroy() {
-        cancelAnimationFrame(frame);
+        cancelPull();cancelAnimationFrame(frame);
         observer.disconnect();
         media.removeEventListener("change", stop);
       }
@@ -516,7 +591,10 @@ dialog{overscroll-behavior:contain}
   let intro = false;
   // Use a temporary visual layer so the underlying name and layout stay intact.
   const projectName = $("#title .cipher");
-  const words = all(".cipher");
+  const words = [projectName];
+  mountScrollCipher($("h1 em.cipher"), signal, () =>
+    dialog.open || document.querySelector(".rp-hero")?.dataset.still === "true"
+  );
   let cipherTimer = 0;
   function clearCipher(){
     clearInterval(cipherTimer);
@@ -638,7 +716,7 @@ dialog{overscroll-behavior:contain}
     lens.style.backgroundImage='url('+canvas.toDataURL('image/png')+')';
     u=.48;v=.5;glass();
   };
-  canvas.onpointermove=glass;
+
   window.addEventListener('resize',()=>glass(),{signal});
   zoom.addEventListener('keydown',e=>{
     if(!spread.classList.contains('inspect')||!e.key.startsWith('Arrow'))return;
@@ -647,20 +725,61 @@ dialog{overscroll-behavior:contain}
     v=Math.max(0,Math.min(1,v+(e.key==='ArrowDown'?.08:e.key==='ArrowUp'?-.08:0)));glass();
   });
 
-  let start;
-  canvas.onpointerdown = (e) => {
-    if($(".book").classList.contains("inspect")) {canvas.setPointerCapture(e.pointerId);glass(e);return;}
-    start = [e.clientX, e.clientY];
+  let gesture=null;
+  function abandon(){
+    if(gesture?.dir)book?.releasePull(false);
+    gesture=null;
+  }
+  canvas.onpointerdown=e=>{
+    if(!e.isPrimary){abandon();return}
+    if(e.button!==0||!book)return;
     canvas.setPointerCapture(e.pointerId);
+    if(spread.classList.contains('inspect')){glass(e);return}
+    gesture={id:e.pointerId,x:e.clientX,y:e.clientY,t:e.timeStamp,dir:0,
+      mobile:innerWidth<=850,w:spread.clientWidth};
   };
-  canvas.onpointerup = (e) => {
-    if (!start || $(".book").classList.contains("inspect")) return;
-    const x = e.clientX - start[0], y = e.clientY - start[1];
-    start = null;
-    if (Math.abs(x) > 36 && Math.abs(x) > Math.abs(y)) book?.step(x < 0 ? 1 : -1);
-    else if (Math.abs(x) < 7 && Math.abs(y) < 7) book?.step(e.offsetX > canvas.clientWidth / 2 ? 1 : -1);
+  canvas.onpointermove=e=>{
+    if(spread.classList.contains('inspect')){glass(e);return}
+    const g=gesture;
+    if(!g||g.id!==e.pointerId||!g.mobile)return;
+    const dx=e.clientX-g.x,dy=e.clientY-g.y;
+    if(!g.dir){
+      if(Math.max(Math.abs(dx),Math.abs(dy))<9)return;
+      if(Math.abs(dx)<Math.abs(dy)*1.35){abandon();return}
+      g.dir=dx<0?1:-1;
+    }
+    book.scrub(g.dir,(-dx*g.dir-8)/(g.w*.68));
   };
-  canvas.onpointercancel = () => start = null;
+  canvas.onpointerup=e=>{
+    const g=gesture;
+    if(!g||g.id!==e.pointerId)return;
+    gesture=null;
+    const dx=e.clientX-g.x,dy=e.clientY-g.y;
+    if(g.dir){
+      const travel=-g.dir*dx;
+      book.releasePull(travel>=g.w*.23 || (travel>26 && travel/Math.max(1,e.timeStamp-g.t)>.38));
+    }else if(Math.abs(dx)>36&&Math.abs(dx)>Math.abs(dy))book.step(dx<0?1:-1);
+    else if(Math.abs(dx)<7&&Math.abs(dy)<7)book.step(e.offsetX>canvas.clientWidth/2?1:-1);
+  };
+  canvas.onpointercancel=canvas.onlostpointercapture=abandon;
+  window.addEventListener('blur',abandon,{signal});
+  window.addEventListener('resize',abandon,{signal});
+  // Reserve only the space needed by the longest description at this width.
+  const summary=$('#summary');
+  function fitCopy(){
+    if(innerWidth>850){summary.style.removeProperty('--copy-height');return}
+    const probe=summary.cloneNode(false);
+    probe.setAttribute('aria-hidden','true');
+    probe.style.cssText='position:absolute;visibility:hidden;pointer-events:none;min-height:0;width:'+summary.offsetWidth+'px';
+    summary.after(probe);
+    let tallest=0;
+    for(const item of cases){probe.textContent=item[3];tallest=Math.max(tallest,probe.offsetHeight)}
+    probe.remove();summary.style.setProperty('--copy-height',tallest+'px');
+  }
+  const sizes=new ResizeObserver(fitCopy);
+  sizes.observe($('.stage'));
+  signal.addEventListener('abort',()=>sizes.disconnect(),{once:true});
+  document.fonts.ready.then(()=>{if(!signal.aborted)fitCopy()});
   const shots = ["/sketchbook/edition/trace.webp", "/sketchbook/edition/safe-marg.webp", "/sketchbook/edition/shravan.webp", "/sketchbook/edition/id-forge.webp"];
 
   $("#explore").onclick = () => {

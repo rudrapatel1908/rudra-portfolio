@@ -176,6 +176,42 @@ button:focus-visible,#contact a:focus-visible,summary:focus-visible{outline:2px 
 #contact .lead a:focus-visible,#contact :focus-visible{outline:2px solid var(--teal);outline-offset:4px}
 #copy[data-ok]::after{content:'✓'}#send:after{background:radial-gradient(ellipse 100px 78px at var(--x,0%) var(--y,0%),#ffffff55,transparent),var(--teal)}#stamp3d .front svg{overflow:hidden}#contact details p{overflow:hidden}#postage:not(.landed) #seal{display:none}#contact button:disabled{opacity:.45}#contact .social .glassBtn span{display:inline-block}#contact .barEnd button{min-height:44px}#postage .back .sign{max-width:120%}#contact .kicker{gap:5px}#contact .lead h2{padding-bottom:.12em}#contact input,#contact textarea{font-family:RP-DM,sans-serif}#contact .split{line-height:1.13}#contact .split i{font-style:inherit}
 @media(max-width:390px){#contact .lead h2{font-size:14vw}#contact h3{font-size:12vw}.kicker b{letter-spacing:.04em}.kicker b:before{display:none}.social .glassBtn{padding:0 8px}.local{padding:15px 12px}}
+
+/* RP mobile contact v1 */
+@media(max-width:920px){
+ #contact :is(#pause,#copy){width:44px;height:44px;flex:none}
+ #theme,#egg,#backTop,#chips button,#contact .social .glassBtn{min-height:44px}
+ #contact .emailRow a{display:flex;align-items:center;min-height:44px;font-size:clamp(15px,4.85vw,20px)}
+ #contact .emailRow{justify-content:space-between;max-width:340px}
+ #contact .social{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));max-width:410px;gap:7px}
+ #contact .social .glassBtn{width:100%;justify-content:center;padding:0 3px;gap:4px;font-size:clamp(12px,3vw,14px)}
+ #contact .profile .mini{display:none}
+ #letter input,#letter textarea{font-size:16px;scroll-margin-block:22px;min-height:46px}
+ #contact #message{min-height:110px}
+ #letter .metaLine{flex-wrap:wrap;row-gap:5px;margin-bottom:22px}
+ #letter h4{font-size:clamp(23px,6.5vw,30px)}
+ #chips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ #chips button{padding:6px 3px;font-size:clamp(12px,3vw,14px)}
+ #chips button:last-child:nth-child(odd){grid-column:1/-1}
+ #chips button[aria-pressed=true]:before{content:"✓ ";font-size:11px}
+ #contact #send{min-height:50px}
+ #contact summary{min-height:54px;gap:10px}
+ #contact .barEnd{padding-bottom:max(20px,env(safe-area-inset-bottom))}
+ #contact :is(button,a,summary,select):focus-visible{outline:2px solid var(--teal);outline-offset:3px}
+}
+@media(max-width:820px){
+ #contact .lead{padding:clamp(28px,5svh,48px) 0 35px;gap:22px}
+ #contact .duo{position:relative;gap:30px;padding:40px 0}
+ #contact .questions{padding:38px 0}
+ #contact #letter .micro{font-size:10px;letter-spacing:.06em}
+ #postage{margin:8px 0 36px}
+}
+@media(max-width:380px){
+ #letter .metaLine{flex-direction:column;align-items:flex-start}
+ #contact .kicker b{font-size:10px}
+ #contact .local time{font-size:11px}
+ #contact #chips button{font-size:12px}
+}
 </style><div class="shell"><section id="contact" aria-label="Contact"><div class="container">
 <div class="kicker"><b>04 / Contact</b><div class="flex"><label class="switch">◐ <select id="theme" aria-label="Studio lighting"><option>Daylight</option><option>Golden</option><option>Dusk</option><option>Rain</option><option selected>Moonlit</option></select></label><button id="pause" aria-label="Pause motion">Ⅱ</button></div></div>
 <div class="lead unseen"><div><h2><span class="split">Let’s build</span><em class="split">what’s next.</em></h2>
@@ -221,7 +257,7 @@ button:focus-visible,#contact a:focus-visible,summary:focus-visible{outline:2px 
 </div><div class="local"><div class="flex"><i></i>Open to internships &amp; research</div><div class="metaLine"><span>Gujarat, India</span><time id="localTime"></time></div></div></div></div>
 <div id="postcard" class="rise"><form method="post" action="/api/contact" id="letter" aria-label="Send Rudra a message" autocomplete="off">
 <div class="metaLine"><h4>Write a note</h4><span class="micro">To / Rudra Patel</span></div>
-<input type="text" id="website" name="website" hidden tabindex="-1" autocomplete="off"><div class="fields"><label>Your name<input required maxlength="60" placeholder="Full name" id="sender" autocomplete="name"></label><label>Your email<input required type="email" autocomplete="email" maxlength="120" placeholder="you@example.com"></label></div>
+<input type="text" id="website" name="website" hidden tabindex="-1" autocomplete="off"><div class="fields"><label>Your name<input required maxlength="60" placeholder="Full name" id="sender" enterkeyhint="next" autocomplete="name"></label><label>Your email<input required type="email" autocomplete="email" maxlength="120" placeholder="you@example.com"></label></div>
 <fieldset><legend>What’s it about?</legend><div id="chips"></div></fieldset>
 <label for="message" id="words">Message <span id="length">0 / 500</span></label>
 <textarea id="message" rows="3" required maxlength="500"></textarea><div id="meter"><svg viewBox="0 0 60 60"><g transform="scale(.6)"><path d="M10 14L96 50 10 86 27 55 21 49 29 44Z" fill="#8a260e" stroke="#fff6e7" stroke-width="7" stroke-linejoin="round"/><path d="M10 14L96 50 28 45Z" fill="#ff8329"/><path d="M28 45L96 50 21 49Z" fill="#ffdc90"/><path d="M10 86L29 55 96 50Z" fill="#e24616"/><path d="M12 84L29 55 92 50 31 58Z" fill="#ffbc5c"/></g></svg></div>
@@ -366,7 +402,9 @@ export function mountContact(host, change) {
   id("backTop").onclick = () => slideTo(0);
   $(".lead a").onclick = (e) => {
     e.preventDefault();
-    slideTo(id("write").getBoundingClientRect().top + scrollY);
+    const phone = matchMedia("(max-width:820px)").matches;
+    const start = id("write").getBoundingClientRect().top + scrollY;
+    slideTo(start + (phone ? id("postcard").offsetTop - 16 : 0));
   };
   const pine = id("pines");
   for (let j = 0; j < 42; j++) {
@@ -391,7 +429,8 @@ export function mountContact(host, change) {
     lastTick = now;
     const H = innerHeight,
       W = innerWidth,
-      offset = H - host.getBoundingClientRect().top,
+      // RP Journey touch v1 — allow fractional sticky-section rounding.
+      offset = Math.min(H, plane?.closest("main")?.offsetHeight || H) - host.getBoundingClientRect().top - 1,
       still = skip();
     if (!plane?.isConnected || !cta?.isConnected) connect();
     const active = plane && offset > 0 && offset < 2.5 * H;
@@ -481,7 +520,17 @@ export function mountContact(host, change) {
     if (!signal.aborted && !pending) pending = requestAnimationFrame(draw);
   }
 
-  addEventListener("scroll", queue, { signal, passive: true });
+  // RP scroll performance v1. Prepare the handoff before Contact reaches the screen.
+  let nearContact = false;
+  const contactRange = new IntersectionObserver(entries => {
+    nearContact = entries[entries.length - 1].isIntersecting;
+    queue(); // Also reset the courier after a fast jump back to the top.
+  }, {rootMargin:"640px 0px"});
+  contactRange.observe(host);
+  signal.addEventListener("abort", () => contactRange.disconnect(), {once:true});
+  addEventListener("scroll", () => {
+    if (nearContact) queue();
+  }, { signal, passive:true });
   addEventListener("resize", queue, { signal });
   reduced.addEventListener("change", queue, { signal });
   queue();
@@ -653,7 +702,22 @@ export function mountContact(host, change) {
       .toUpperCase();
   };
   updateTime();
-  const clock = setInterval(updateTime, 1000);
+  let clock;
+  let clockVisible = false;
+  function scheduleLocalTime() {
+    clearInterval(clock);
+    if (clockVisible && !document.hidden && !signal.aborted) {
+      updateTime();
+      clock = setInterval(updateTime, 1000);
+    }
+  }
+  const timeRange = new IntersectionObserver(entries => {
+    clockVisible = entries[entries.length - 1].isIntersecting;
+    scheduleLocalTime();
+  }, {rootMargin:"250px 0px"});
+  timeRange.observe(id("localTime"));
+  document.addEventListener("visibilitychange", scheduleLocalTime, {signal});
+  signal.addEventListener("abort", () => timeRange.disconnect(), {once:true});
   let copyTimer;
   id("copy").onclick = async () => {
     let email = $(".emailRow a"),
@@ -740,6 +804,26 @@ export function mountContact(host, change) {
     id("chips").append(b);
     if (!n) b.click();
   });
+  // Nudge a covered field into view only on focus or a visual viewport resize.
+  const viewport = window.visualViewport;
+  let fieldFrame = 0;
+  function revealField() {
+    cancelAnimationFrame(fieldFrame);
+    fieldFrame = requestAnimationFrame(() => {
+      if (signal.aborted || !matchMedia("(max-width:920px)").matches) return;
+      const field = root.activeElement;
+      if (!field || !form.contains(field) || !field.matches("input,textarea") || (viewport && viewport.scale > 1.05)) return;
+      const box = field.getBoundingClientRect();
+      const top = (viewport?.offsetTop || 0) + 16;
+      const bottom = top + (viewport?.height || innerHeight) - 32;
+      if (box.height > bottom - top) return;
+      const dy = box.bottom > bottom ? box.bottom - bottom : Math.min(0, box.top - top);
+      if (Math.abs(dy) > 1) window.scrollBy({top:dy,behavior:"instant"});
+    });
+  }
+  form.addEventListener("focusin", revealField, { signal });
+  viewport?.addEventListener("resize", revealField, { signal });
+  signal.addEventListener("abort", () => cancelAnimationFrame(fieldFrame), { once:true });
   msg.oninput = () => {
     msg.setCustomValidity("");
     id("length").textContent = msg.value.length + " / 500";
@@ -1017,7 +1101,8 @@ export function mountContact(host, change) {
     ]);
     c.fillStyle = c.strokeStyle = colorsets[id("theme").selectedIndex][3];
     for (const [j, [x, y]] of points.entries()) {
-      for (const [u, v] of points.slice(j + 1)) {
+      for (let k = j + 1; k < points.length; k++) {
+        const [u, v] = points[k];
         let f = Math.hypot(u - x, v - y);
         if (f > w * 0.19) continue;
         c.globalAlpha = 0.19 * (1 - f / (w * 0.19));

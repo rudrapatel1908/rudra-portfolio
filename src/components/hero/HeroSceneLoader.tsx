@@ -66,14 +66,25 @@ function Experience() {
   useEffect(() => {
     if (settled) return;
     const media = window.matchMedia("(prefers-reduced-motion: reduce)");
-    // Refreshing down the page or opening a deep link must not replay
-    // the centred network over the section the browser restored.
-    const restored = () => {
-      if (
-        window.scrollY > 2 ||
-        (window.location.hash && window.location.hash !== "#top")
-      )
-        skip();
+    // Replay the network on browser reload. Keep fresh deep links and Back/Forward intact.
+    const navigation = performance.getEntriesByType("navigation")[0] as
+      | PerformanceNavigationTiming
+      | undefined;
+    const replayReload = navigation?.type === "reload" && !media.matches;
+    const previousRestoration = history.scrollRestoration;
+    if (replayReload) history.scrollRestoration = "manual";
+    const restored = (event?: Event) => {
+      const hash = window.location.hash;
+      if (replayReload && event?.type !== "hashchange") {
+        if (hash) {
+          history.replaceState(history.state, "", location.pathname + location.search);
+        }
+        if (window.scrollY !== 0) {
+          window.scrollTo({ top: 0, behavior: "instant" });
+        }
+        return;
+      }
+      if (window.scrollY > 2 || (hash && hash !== "#top")) skip();
     };
     const check = () => {
       if (media.matches) skip();
@@ -94,6 +105,7 @@ function Experience() {
     const timeout = window.setTimeout(skip, showPreloader ? 15000 : 8500);
     return () => {
       window.clearTimeout(timeout);
+      if (replayReload) history.scrollRestoration = previousRestoration;
       media.removeEventListener("change", check);
       window.removeEventListener("keydown", key);
       window.removeEventListener("scroll", restored);

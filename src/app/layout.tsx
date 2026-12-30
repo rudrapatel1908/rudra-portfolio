@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { home, previewDeployment, title, description, image, profile } from "./portfolioSite";
 import "./studio.css";
 import localFont from "next/font/local";
 import "./globals.css";
@@ -15,22 +16,19 @@ const geistMono = localFont({
   variable: "--font-geist-mono",
 });
 
+// RP portfolio metadata v1
 export const metadata: Metadata = {
-  title: {
-    default: "Rudra Patel | Developer Portfolio",
-    template: "%s | Rudra Patel",
-  },
-  description:
-    "Rudra Patel is a Computer Science student exploring AI, software engineering, intelligent systems and cybersecurity. Explore his projects and technical journey.",
-
+  ...(home ? { metadataBase: new URL(home), alternates: { canonical: home } } : {}),
+  title: { default: title, template: "%s | Rudra Patel" },
+  description,
   applicationName: "Rudra Patel Portfolio",
-
+  authors: [{ name: "Rudra Patel" }],
+  robots: { index: !previewDeployment, follow: !previewDeployment },
   openGraph: {
-    title: "Rudra Patel | Developer Portfolio",
-    description:
-      "Exploring AI, software engineering and cybersecurity. Building intelligent systems and practical solutions.",
-    type: "website",
+    title, description, type: "website", siteName: "Rudra Patel",
+    locale: "en_IN", url: home, images: [image],
   },
+  twitter: { card: "summary_large_image", title, description, images: [image] },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -39,7 +37,13 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="min-h-full flex flex-col">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(profile).replace(/</g, "\\u003c") }}
+        />
+        {children}
+      </body>
     </html>
   );
 }
