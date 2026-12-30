@@ -1137,3 +1137,20 @@
 @media (max-width: 767px) and (min-height: 731px) and (max-height: 850px) {
   #top .rp-hero .rp-copy {margin: 13px 0 16px}
 }
+
+/* RP Studio touch v1 */
+.rp-hero #panel .bar button {
+  touch-action: manipulation;
+  pointer-events: auto;
+  min-height: 60px;
+  -webkit-user-select: none;
+  user-select: none;
+}
+.rp-hero #panel .bar button b,
+.rp-hero #panel .bar button b::before,
+.rp-hero #panel .bar button b::after,
+.rp-hero #panel .bar #halo { pointer-events: none; }
+@media (hover: none), (pointer: coarse) {
+  .rp-hero #panel .bar button:hover b { transform: none; }
+  .rp-hero #panel .bar button:active b { transform: scale(.94); }
+}

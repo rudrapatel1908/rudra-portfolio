@@ -158,15 +158,25 @@ export function StudioProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     if (!ready) return;
     const { preset, power, blinds, angle } = settings;
-    const id = setTimeout(() => {
+    const save = () => {
       try {
         localStorage.setItem(
           storageKey,
           JSON.stringify([preset, power, blinds, angle]),
         );
       } catch {}
-    }, 120);
-    return () => clearTimeout(id);
+    };
+    // Save presets promptly and debounce continuous slider edits.
+    if (power === rigs[preset][12] && blinds === rigs[preset][13]) {
+      save();
+      return;
+    }
+    const id = window.setTimeout(save, 120);
+    window.addEventListener("pagehide", save);
+    return () => {
+      window.clearTimeout(id);
+      window.removeEventListener("pagehide", save);
+    };
   }, [settings, ready]);
   return (
     <StudioContext.Provider value={{ settings, change }}>
@@ -271,6 +281,16 @@ export function StudioPanel({
   const reduced = useReducedMotion();
   const { settings, change } = useStudio();
   const panel = useRef<HTMLElement>(null);
+  // RP Studio touch v1. A touch can end without a follow-up click.
+  const presetTouch = useRef<{
+    id: number; index: number; x: number; y: number;
+  } | null>(null);
+  const choosePreset = (index: number) => {
+    const rig = rigs[index];
+    if (settings.preset === index && settings.power === rig[12] &&
+        settings.blinds === rig[13]) return;
+    change({ preset: index, power: rig[12], blinds: rig[13] });
+  };
   const drag = useRef<number[] | null>(null);
   const dismiss = useCallback(() => {
     close();
@@ -463,9 +483,29 @@ export function StudioPanel({
                       "--b": swatches[i][1],
                     } as CSSProperties
                   }
-                  onClick={() =>
-                    change({ preset: i, power: rig[12], blinds: rig[13] })
-                  }
+                  onPointerDown={(e) => {
+                    presetTouch.current = e.pointerType === "touch" && e.isPrimary
+                      ? { id: e.pointerId, index: i, x: e.clientX, y: e.clientY }
+                      : null;
+                  }}
+                  onPointerMove={(e) => {
+                    const tap = presetTouch.current;
+                    if (tap && tap.id === e.pointerId &&
+                        Math.hypot(e.clientX - tap.x, e.clientY - tap.y) > 12)
+                      presetTouch.current = null;
+                  }}
+                  onPointerCancel={() => { presetTouch.current = null; }}
+                  onPointerUp={(e) => {
+                    const tap = presetTouch.current;
+                    presetTouch.current = null;
+                    if (!tap || tap.index !== i || tap.id !== e.pointerId ||
+                        Math.hypot(e.clientX - tap.x, e.clientY - tap.y) > 12) return;
+                    const rect = e.currentTarget.getBoundingClientRect();
+                    if (e.clientX >= rect.left && e.clientX <= rect.right &&
+                        e.clientY >= rect.top && e.clientY <= rect.bottom)
+                      choosePreset(i);
+                  }}
+                  onClick={() => choosePreset(i)}
                 >
                   <b />
                   {rig[0]}
