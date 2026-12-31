@@ -7,6 +7,28 @@ export function mountPortrait(
   button: HTMLButtonElement,
   paused = false,
 ) {
+  // Wait to build the full-resolution ASCII layers until the portrait is near.
+  let dispose: (() => void) | undefined;
+  let stopped = false;
+  const range = new IntersectionObserver((entries) => {
+    if (stopped || dispose || !entries.some((entry) => entry.isIntersecting)) return;
+    range.disconnect();
+    dispose = startPortrait(canvas, photo, button, paused);
+  }, { rootMargin: "360px 0px" });
+  range.observe(canvas);
+  return () => {
+    stopped = true;
+    range.disconnect();
+    dispose?.();
+  };
+}
+
+function startPortrait(
+  canvas: HTMLCanvasElement,
+  photo: HTMLImageElement,
+  button: HTMLButtonElement,
+  paused: boolean,
+) {
   const texture = document.createElement("canvas");
   const draw = portraitRenderer(texture, photo);
   const ctx = canvas.getContext("2d");

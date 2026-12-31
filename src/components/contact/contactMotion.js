@@ -230,6 +230,8 @@ button:focus-visible,#contact a:focus-visible,summary:focus-visible{outline:2px 
 }
 #contact #stamp3d .back .sign{height:auto;max-height:42%;object-fit:contain}
 #rpVisitWrap{display:grid;place-items:center}
+#rpVisitHint{margin:10px 0 0;font:400 13px/1.5 RP-DM,Arial,sans-serif;color:var(--mut);text-align:center;text-wrap:balance}
+#rpVisit[hidden]+#rpVisitHint,#rpVisit:has(#rpNumber[hidden])+#rpVisitHint{display:none}
 #rpVisit{display:flex;align-items:center;position:relative;gap:14px;width:fit-content;max-width:100%;border-radius:16px;margin:24px 0 0;padding:0 18px 0 14px;border:1px solid var(--line);background:linear-gradient(118deg,color-mix(in srgb,var(--teal) 8%,transparent),transparent 57%,color-mix(in srgb,var(--gold) 8%,transparent)),var(--pane);box-shadow:0 14px 34px -15px #07162736,inset 0 1px #ffffff2e;color:var(--ink);text-align:left}
 #rpVisit[hidden],#rpVisit [hidden]{display:none}
 #rpVisit .rpMark{width:49px;color:var(--teal);flex:none;rotate:-7deg}
@@ -281,7 +283,7 @@ button:focus-visible,#contact a:focus-visible,summary:focus-visible{outline:2px 
 <g fill="#ffeed4"><text x="28" y="41" font-family="dm" font-weight="700" font-size="14" letter-spacing="3">INDIA</text><text x="211" y="43" text-anchor="end" font-size="21" font-family="play" font-style="italic">₹19</text><text x="28" y="236" font-family="monospace" font-size="8.5" letter-spacing="1.7">GUJARAT · IN</text></g>
 <text x="16" y="273" font-size="14" font-weight="700" font-family="dm" fill="#173d44">RUDRA PATEL</text><text x="224" y="273" text-anchor="end" font-size="10" font-family="monospace" fill="#854b28">RP–1908</text>
 <g id="landedJet" transform="translate(100 48) rotate(-25 30 30)"><g transform="scale(.6)"><path d="M10 14L96 50 10 86 27 55 21 49 29 44Z" fill="#8a260e" stroke="#fff6e7" stroke-width="7" stroke-linejoin="round"/><path d="M10 14L96 50 28 45Z" fill="#ff8329"/><path d="M28 45L96 50 21 49Z" fill="#ffdc90"/><path d="M10 86L29 55 96 50Z" fill="#e24616"/><path d="M12 84L29 55 92 50 31 58Z" fill="#ffbc5c"/></g></g></svg></span>
-<span class="back"><em>Thanks for making it this far.</em><img class="sign" src="/rudra-signature.png" alt="Rudra Patel’s signature"></span></span>
+<span class="back"><em>Thanks for making it this far.</em><img class="sign" src="/rudra-signature.webp" alt="Rudra Patel’s signature"></span></span>
 <svg id="seal" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="47" stroke="currentColor" stroke-width="2" fill="#0a2b3d88"/><circle cx="50" cy="50" r="42" stroke="currentColor" fill="none" stroke-dasharray="2 2"/><path d="M18 35H82M18 64H82M89 43q14 -8 28 0t28 0M90 50q14 -8 28 0t28 0M89 57q14 -8 28 0t28 0" fill="none" stroke="currentColor" stroke-width="1.5"/><g fill="currentColor" text-anchor="middle"><text x="50" y="29" font-size="10" font-family="monospace">INDIA</text><text x="50" y="57" font-family="play" font-style="italic" font-size="23">RP</text><text id="postdate" x="50" y="77" font-size="8" font-family="monospace"></text></g></svg>
 <span class="micro">↻ Flip stamp</span></button></div>
 <div class="duo unseen" id="write"><div class="reach"><div class="tiny">01 / Write to me</div><h3><span class="split">Get in <em>touch.</em></span></h3>
@@ -309,8 +311,8 @@ button:focus-visible,#contact a:focus-visible,summary:focus-visible{outline:2px 
 <div id="rpVisitWrap"><div id="rpVisit" hidden role="group" aria-label="Portfolio visitor count" title="One number per browser profile. The total updates every minute while visible.">
 <svg class="rpMark" viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="27" fill="none" stroke="currentColor"/><circle cx="30" cy="30" r="23" fill="none" stroke="currentColor" stroke-dasharray="1 3"/><g transform="rotate(-30 30 30)"><path d="M13 17L49 30L13 43L18 30Z" fill="var(--gold)"/><path d="M18 30H49L13 43Z" fill="currentColor"/><path d="M18 30L13 17L49 30L13 43Z M18 30H48" fill="none" stroke="var(--paper)" stroke-width="1.4"/></g></svg>
 <div class="rpSeat"><span id="rpHello">Portfolio</span><strong id="rpNumber" hidden></strong></div>
-<div class="rpStub" hidden><span class="rpCaption"><i></i>Total</span><strong id="rpTotal"></strong></div>
-</div></div>
+<div class="rpStub" hidden><span class="rpCaption"><i></i>Total issued</span><strong id="rpTotal"></strong></div>
+</div><small id="rpVisitHint">Your number stays with this browser.</small></div>
 <div class="barEnd"><span>© <span id="year"></span> Rudra Patel · Designed &amp; built by me</span><button id="backTop">Back to top ↑</button></div></footer>
 </div></section>
 <svg id="trail" aria-hidden="true"><path/></svg><svg id="courier" aria-hidden="true" viewBox="0 0 60 60"><g transform="scale(.6)"><path d="M10 14L96 50 10 86 27 55 21 49 29 44Z" fill="#8a260e" stroke="#fff6e7" stroke-width="7" stroke-linejoin="round"/><path d="M10 14L96 50 28 45Z" fill="#ff8329"/><path d="M28 45L96 50 21 49Z" fill="#ffdc90"/><path d="M10 86L29 55 96 50Z" fill="#e24616"/><path d="M12 84L29 55 92 50 31 58Z" fill="#ffbc5c"/></g></svg>
@@ -1238,6 +1240,8 @@ export function mountContact(host, change) {
   let netFrame = 0,
     inView = false,
     previous = 0;
+  // Reuse the same 29 coordinate pairs and reject distant links before sqrt.
+  const points = Array.from({length:29}, () => [0,0]);
   function network(now = 0) {
     cancelAnimationFrame(netFrame);
     if (signal.aborted || !inView || document.hidden) return;
@@ -1251,18 +1255,20 @@ export function mountContact(host, change) {
       net.height = h;
     }
     c.clearRect(0, 0, w, h);
-    let points = Array.from({ length: 29 }, (_, i) => [
-      (((i * 137.61) % 100) / 100) * w + Math.sin(i + now * 0.0004) * 21,
-      h * (0.17 + (0.68 * ((i * 67) % 100)) / 100) +
-        Math.cos(i + now * 0.0004) * 19,
-    ]);
+    if (!w || !h) return;
+    const radius = w * 0.19, radius2 = radius * radius;
+    for (let i=0; i<points.length; i++) {
+      points[i][0] = (((i * 137.61) % 100) / 100) * w + Math.sin(i + now * 0.0004) * 21;
+      points[i][1] = h * (0.17 + (0.68 * ((i * 67) % 100)) / 100) + Math.cos(i + now * 0.0004) * 19;
+    }
     c.fillStyle = c.strokeStyle = colorsets[id("theme").selectedIndex][3];
-    for (const [j, [x, y]] of points.entries()) {
+    for (let j=0; j<points.length; j++) {
+      const [x,y] = points[j];
       for (let k = j + 1; k < points.length; k++) {
         const [u, v] = points[k];
-        let f = Math.hypot(u - x, v - y);
-        if (f > w * 0.19) continue;
-        c.globalAlpha = 0.19 * (1 - f / (w * 0.19));
+        const dx=u-x, dy=v-y, d2=dx*dx+dy*dy;
+        if (d2 > radius2) continue;
+        c.globalAlpha = 0.19 * (1 - Math.sqrt(d2) / radius);
         c.beginPath();
         c.moveTo(x, y);
         c.lineTo(u, v);

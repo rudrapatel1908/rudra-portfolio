@@ -28,7 +28,7 @@ export default function AsciiPortrait() {
           <canvas ref={canvas} aria-hidden="true" className="absolute inset-0 h-full w-full opacity-0" />
         </span>
         <span aria-hidden="true" className="mt-2 flex min-h-11 items-center justify-between font-mono text-xs">
-          <span data-ink="" style={{width:"36%",maxWidth:125,height:48,background:"url(/rudra-signature.png) left center / contain no-repeat"}} />
+          <span data-ink="" style={{width:"36%",maxWidth:125,height:48,background:"url(/rudra-signature.webp) left center / contain no-repeat"}} />
           <span data-hint="" style={{color:"var(--sea,#086c70)",fontSize:"clamp(10px,2.5vw,12px)"}}>View ASCII ↗</span>
         </span>
       </button>
